@@ -1,6 +1,13 @@
-numpy
-matplotlib
-scipy
-networkx
-seaborn
-pandas
+# Install everything the FM_options notebooks need with:
+#     pip install -r requirements.txt
+ipykernel
+numpy>=2.0
+pandas>=2.2
+matplotlib>=3.8
+scipy>=1.11
+pytest>=8
+yfinance>=1.0
+# Week 6 extras: none.
+# Optional and not installed by this file: the zero curve classes you wrote in week 3
+# (FM_yield_curve). Notebook 7 section 2 gives the one-line install command. Without
+# them notebook 7 still runs and uses a flat rate.

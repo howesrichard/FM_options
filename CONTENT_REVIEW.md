@@ -1,6 +1,6 @@
 # Content review: FM_options (options, Black-Scholes, GBM and Monte Carlo)
 
-Content of `main` at commit `0ebea02` (27 January 2026, "remove option pricing from GBM"). Review date 23 December 2026. This file merges two independent reviews: a content review (runnability, pedagogy, sequencing, polish) and a finance and mathematics correctness review. Nothing in the repository has been changed other than adding this file, and nothing has been fixed yet, so there is no status table. The notebooks were judged as a student who has completed only the reviewed FM_intro (week 1) would meet them.
+Content of `main` at commit `0ebea02` (27 January 2026, "remove option pricing from GBM"). Review date 23 December 2026. This file merges two independent reviews: a content review (runnability, pedagogy, sequencing, polish) and a finance and mathematics correctness review. When the review was written nothing in the repository had been changed other than adding this file, and nothing had been fixed. The findings are kept as written; the section "Status after the rewrite" at the end of this file, added after the rewrite, says what was done about each. The notebooks were judged as a student who has completed only the reviewed FM_intro (week 1) would meet them.
 
 Abbreviations: nb0 = `0_introduction_to_options.ipynb`, nb1 = `1_geometric_brownian_motion.ipynb`, binom = `archive/binomial_path_visualisation.ipynb`, exotic = `archive/old_exotic_options.ipynb`. Cell indices are 0-based over all cells (markdown and code).
 
@@ -319,3 +319,90 @@ The finance review's "Verified correct" and "Not verified" lists are carried int
 - Content review: 12 E + 14 G + 6 S + 11 P + 13 X = 56 findings, all 56 mapped above; 8 decisions carried over unchanged.
 - Finance review: 23 findings (6 Wrong, 8 Misleading, 6 Imprecise, 2 Missing plus the F23 note), all 23 mapped above.
 - Merged report: 21 E + 17 G + 6 S + 13 P + 13 X = 70 findings. Every merged ID has at least one source: E12, E13, E14, E16, E17, G15 come from the finance review only; E19, E20, G16, P12 from the finance review and unnumbered archive items in the content review; E21 and P13 from unnumbered archive items in the content review only; G17 from F23; the remaining 57 IDs each correspond to one content review ID (C-E12 supplies two, E15 and E18), most with finance evidence folded in.
+
+## Status after the rewrite (23 December 2026)
+
+The week was rebuilt from the findings above and from the course decisions register. The two old notebooks, `archive/` and `.vscode/` were deleted (git history keeps them) and replaced by eight numbered notebooks (seven core, one optional), five modules with tests, and three committed data files in `data/`. Each notebook was executed in place from a fresh kernel, offline. An independent verification pass then recomputed the numbers with separate code and its findings were fixed. The findings above are kept as written, so that the record of what was wrong survives.
+
+Status: **Done** = resolved in the rewrite. **Removed** = the content the finding was about no longer exists, and nothing replaced it that could have the same fault. **Owner** = left for the course owner to decide. "nb" = a notebook of the rewritten week (nb 1 = `1_payoffs_and_parity.ipynb`, and so on to nb 8 = `8_extensions_optional.ipynb`), not the old notebooks abbreviated at the top of this file.
+
+| ID | Status | What was done |
+|---|---|---|
+| E1 | Done | `simulate_gbm_paths` puts `S0` in row 0 and cumulates `n_steps` draws; nb 4 section 3 asserts that the loop path equals the cumulative-sum path. The bug survives only as the labelled find-the-bug exercise (nb 4 exercise 5, optional). |
+| E2 | Done | `rng` required, no default (`TypeError` for an integer, tested); nb 5 section 4 prints 10.3452, 10.7439, 10.6588. |
+| E3 | Done | nb 3 section 4 gives the agreed wording for N(d2) and N(d1) and checks it; nb 5 section 2 checks N(d2) against a simulated frequency. The put paragraph says N(-d1) is not the risk-neutral probability of exercise and not a real-world probability, and reads it through delta. |
+| E4 | Done | nb 3 cell 24: `S0 N(d1)` is a present value; no "probability of delivering stock". |
+| E5 | Done | Comment block gone; nb 3 cells 24 to 25 give and check the d2 and d1 sentences. |
+| E6 | Done | nb 4 section 8 property 3, exact wording. |
+| E7 | Done | nb 4 section 8 properties 1 and 2 and the "care with the wording" list. |
+| E8 | Done | `"Call"` is accepted and `"c"` raises `ValueError` (nb 3 section 6, tests). |
+| E9 | Done | NumPy functions, arrays accepted, `ValueError` for `T = 0`, `sigma = 0`, `S = -1` (tests). |
+| E10 | Done | README rewritten in the common order with the standard AI paragraph. |
+| E11 | Done | `requirements.txt` installs cleanly into an empty environment; the tests and all notebooks run from it alone (notebook 7 then uses its flat-rate path). |
+| E12 | Done | nb 4 section 3 "exact step, not an approximation"; nb 5 section 9 (optional) compares with an Euler step. |
+| E13 | Done | nb 1 section 2 defines European and American and says which the formula prices; nb 2 section 8 prices the American put. |
+| E14 | Done | nb 4 section 4 wording and simulation. |
+| E15 | Removed | Archive deleted; nb 8 section 4 draws whole paths and says why there is no payoff diagram. |
+| E16 | Removed | Archive deleted; one barrier type, described once. |
+| E17 | Removed | Lookbacks not restored. |
+| E18 | Removed | Archive deleted; paths start at `S0`. |
+| E19 | Done | nb 8 cell 59 "estimated price" and "risk-neutral probability". |
+| E20 | Done | Picture redrawn from node probabilities (nb 2 cell 67); `dt` named correctly; `round` not `int` (cells 38 to 39). |
+| E21 | Owner | The spreadsheet was deleted with `archive/`. Whether it is still wanted for a lecture is for the owner. |
+| G1 | Done | nb 2. |
+| G2 | Done | nb 2 section 2, nb 5 section 2 (the drift experiment). |
+| G3 | Done | nb 1 section 2 table. |
+| G4 | Done | nb 1 sections 4 and 6, exercises 1, 3, 4. |
+| G5 | Done | nb 1 section 7; put formula nb 3 section 4; parity asserted in nb 1, 2, 3, 5, 7. |
+| G6 | Done | nb 5 sections 5 and 6. |
+| G7 | Done | nb 5 section 8. |
+| G8 | Done | Delta and vega nb 3; implied volatility nb 6; other Greeks and hedging nb 8. |
+| G9 | Done | nb 4 sections 2 to 4; SDE shown once with a plain reading. |
+| G10 | Done | nb 4 section 9 on `data/bhp_prices.csv`. |
+| G11 | Done | nb 3 section 2; limits in nb 4 section 9 and nb 6 section 8. |
+| G12 | Done | New Python is introduced at first use or carries a pointer to the week that taught it, including `np.empty`, `np.all`, `nunique`, `enumerate(..., start=1)` and `reshape`, which the first verification found unexplained. |
+| G13 | Owner | Exercises restored in every notebook. There is no lab or assessment on `main`; whether one should exist is the owner's question. |
+| G14 | Done | nb 5 "Why one step was enough". |
+| G15 | Done | Monitoring is stated for the Asian option (nb 5 section 8) and shown for the barrier (nb 8 section 4). |
+| G16 | Removed | Spread option not restored. |
+| G17 | Done | By nb 2 and nb 5 section 8. |
+| S1 | Done | Seven core notebooks and one optional. |
+| S2 | Done | nb 3 section 1. |
+| S3 | Done | One `black_scholes.py`; in-notebook versions are stepping stones that are then checked against the module. |
+| S4 | Done | nb 4 sections 3 and 5. |
+| S5 | Done | Pricing is its own notebook. |
+| S6 | Done | `archive/` and `.vscode/` removed. |
+| P1 | Done | Five exercises with collapsed solutions in nb 1 to 7 and three in nb 8; "Predict the output" prompts in every notebook. |
+| P2 | Done | Objectives, Before you start, Recap and Next in all eight notebooks. |
+| P3 | Done | nb 1 section 1. |
+| P4 | Done | nb 3 section 4. |
+| P5 | Done | nb 3 sections 6 and 7. |
+| P6 | Done | Plot code in cells; only `plot_binomial_tree` is a function. |
+| P7 | Done | nb 4 section 5. |
+| P8 | Done | nb 4 section 6 (optional), same draws explained. |
+| P9 | Done | nb 4 section 7, shared x axis, mean and median marked. |
+| P10 | Done | `S0 = 100`, seeded, no fixed limits. |
+| P11 | Done | Docstrings only. |
+| P12 | Removed | Archive deleted; nb 8 states the barrier must be on the far side. |
+| P13 | Removed | Replaced by nb 8 section 4. |
+| X1 | Done | All eight notebooks executed in order from a fresh kernel with Matplotlib's default settings; execution counts run 1 to n; plain `python3` kernelspec; no local paths in metadata. |
+| X2 | Done | `$...$` only. |
+| X3 | Done | Old unused imports gone. The `yfinance` import sits inside the guarded live-data cell on purpose. nb 7 imports `monte_carlo_asian_call` and `flat_zero_curve` for its exercise solutions only. |
+| X4 | Done | No mutable default argument in any module. |
+| X5 | Done | Text rewritten. |
+| X6 | Done | Double quotes in every module and notebook code cell. |
+| X7 | Done | "share" and "expiry" throughout; "maturity" only for bills and the curve. |
+| X8 | Done | Text rewritten. |
+| X9 | Done | nb 1 section 3 reminder and pointer to week 4 notebook 1 section 8, which teaches `fig, ax`. |
+| X10 | Done | No Unicode subscripts or superscripts in source. |
+| X11 | Done | `.gitignore` rewritten. |
+| X12 | Done | `.vscode/` gone; a devcontainer installs `requirements.txt`. Not run on a Codespace. |
+| X13 | Done | `n_steps`, `n_paths` throughout; one docstring style. |
+
+Count: 61 Done, 7 Removed, 2 Owner, 0 Partly, of 70.
+
+Still open for the owner, none of which is a defect in the files:
+
+- **The week 3 package tag.** Notebook 7 shows the install command for the week 3 curve package at tag `v1.0.0` of FM_yield_curve. That tag does not exist yet, and `requirements.txt` does not install the package, so until the owner creates the tag every student gets notebook 7's flat-rate path: the notebook runs, but its curve comparison shows zero differences and a re-run replaces the saved curve outputs with flat-rate ones.
+- **The option chain's source.** The source, the retrieval date and the quote time of `data/spx_option_chain_2025-01-29.csv` are not recorded (`data/README.md`). The redistribution terms of all three data files are for the owner to confirm.
+- **Not run**: a GitHub Codespace; the live-download cell of notebook 4 and `tools/build_data.py --download`; the install of the week 3 package from GitHub.
