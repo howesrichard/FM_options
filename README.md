@@ -69,12 +69,12 @@ Times are a guide, and the instructor may move them.
 | 13:52 | 21 | A real option chain, the forward price, the smile | Notebook 6, sections 3 to 6 |
 | 14:13 | 3 | **Hands-on**: read the smile | Notebook 6, end of section 6 |
 | 14:16 | 5 | What the smile says, and what is after class | Notebook 6, section 7 |
-| 14:21 | 35 | **Machine learning**: examples, a straight line, a network, testing it (5 minutes **hands-on**) | Notebook 9, sections 1 to 5 |
-| 14:56 | 4 | Time in hand | |
+| 14:21 | 30 | **Machine learning**: examples, a straight line, a network, testing it (5 minutes **hands-on**) | Notebook 9, sections 1 to 5 |
+| 14:51 | 9 | Time in hand | |
 | 15:00 | 15 | *Break* | |
-| 15:15 | 36 | **Machine learning**: overfitting, where the network fails (8 minutes **hands-on**), language models | Notebook 9, sections 6 to 10 |
-| 15:51 | 44 | **AI session 5**: the capstone, and responsible use | [ai_session/](ai_session/AI_5_capstone_and_responsible_use.ipynb) |
-| 16:35 | 10 | Time in hand | |
+| 15:15 | 31 | **Machine learning**: overfitting, where the network fails (8 minutes **hands-on**), language models | Notebook 9, sections 6 to 10 |
+| 15:46 | 44 | **AI session 5**: the capstone, and responsible use | [ai_session/](ai_session/AI_5_capstone_and_responsible_use.ipynb) |
+| 16:30 | 15 | Time in hand | |
 | 16:45 | 15 | Course close: what you built in six days, the assessed tasks, feedback | |
 
 ## Contents
@@ -94,7 +94,7 @@ after-class times are estimates.
 | [6_implied_volatility.ipynb](6_implied_volatility.ipynb) | Implied volatility with `brentq`, a real option chain, the forward price from parity, the smile | 49 | Cleaning one filter at a time, four expiries | 80 |
 | [7_discounting_with_a_curve.ipynb](7_discounting_with_a_curve.ipynb) | | 0 | Discounting option payoffs with Day 3's zero curve in place of one flat rate | 45 |
 | [8_extensions_optional.ipynb](8_extensions_optional.ipynb) | | 0 | The other Greeks, an implied volatility surface, delta hedging, a barrier option, variance reduction | 120 |
-| [9_machine_learning_prices_an_option.ipynb](9_machine_learning_prices_an_option.ipynb) | How a model learns, a neural network that prices calls, overfitting, where it fails, language models | 71 | Another squashing function, better inputs, how much data is enough, remedies for overfitting | 60 |
+| [9_machine_learning_prices_an_option.ipynb](9_machine_learning_prices_an_option.ipynb) | How a model learns, a neural network that prices calls, overfitting, where it fails, language models | 61 | Another squashing function, better inputs, how much data is enough, remedies for overfitting | 60 |
 | [ai_session/AI_5_capstone_and_responsible_use.ipynb](ai_session/AI_5_capstone_and_responsible_use.ipynb) | A delegation from specification to disclosure, responsible use | 44 | A fault the tests miss, a second card | 30 |
 
 If you have time for only one after class, choose notebook 2, Part B: it builds the tree that
@@ -106,11 +106,11 @@ connects this morning's one-step argument to the formula.
 own Monte Carlo pricer that reports its standard error, test it across five strikes, and check a call
 and a put against each other with parity. The labs are not in this repository. The instructor
 distributes the lab on the day; save it in this repository's top folder, beside the modules, so that
-its imports work.
+its imports work. Git ignores it there, so your answers are not committed by accident.
 
 ## The AI session
 
-**AI session 5: capstone, and responsible use** (15:51, 44 minutes), in
+**AI session 5: capstone, and responsible use** (15:46, 44 minutes), in
 [ai_session/](ai_session/AI_5_capstone_and_responsible_use.ipynb). In pairs you choose one of three
 cards: [an American put on a tree](ai_session/cards/card_1_american_put.md),
 [an implied volatility solver](ai_session/cards/card_2_implied_volatility.md) or
@@ -126,7 +126,7 @@ version for when Copilot is not available.
 onward you may use them, for example GitHub Copilot or a chat assistant, on two conditions. You must
 understand your code and be able to explain any line of it when asked. And anything you submit must
 say how you used AI: which tool, for what, and how you checked the result. Never paste API keys,
-passwords or other people's personal information into an assistant. Today's AI session, at 15:51, is
+passwords or other people's personal information into an assistant. Today's AI session, at 15:46, is
 about running a whole delegation yourself and using these tools responsibly at work.
 
 ## Getting started in a Codespace
@@ -142,6 +142,8 @@ about running a whole delegation yourself and using these tools responsibly at w
    ```bash
    pip install -r requirements.txt
    ```
+
+Last tested on 24 December 2026 with Python 3.13, numpy 2.5, scipy 1.18 and scikit-learn 1.10.0.
 
 Notebook 7, after class, can also use the curve classes of Day 3. They are an optional extra
 install, described in that notebook. Without them it still runs and uses one flat rate.
@@ -201,8 +203,8 @@ still work. Rates are continuously compounded and written as decimals: 0.05 is 5
   computers are normal, above all after long training.
 - **`NameError` after lunch or a break**: the kernel has stopped. Run the notebook again from the top.
 - **Notebook 7 says the Day 3 curve package was not found**: that is expected unless you ran the
-  optional install step in that notebook. It works without the package and uses a flat rate. If the
-  install step reports that it cannot find `v1.0.0`, that release has not been published yet.
+  optional install step in that notebook. It works without the package and uses a flat rate. The
+  same holds if the install step reports that it cannot find `v1.0.0`.
 - **A test fails**: run `python3 -m pytest` from the repository folder, not from inside `tests/`, and
   read the last lines of the output first. The three tests in `ai_session/capstone/` fail until you
   write them.

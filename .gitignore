@@ -1,4 +1,5 @@
 output/
+*_lab[0-9]*.ipynb
 *.html
 *.pdf
 __pycache__/
