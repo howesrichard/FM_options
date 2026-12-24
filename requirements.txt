@@ -1,5 +1,7 @@
-# Install everything the FM_options notebooks need with:
-#     pip install -r requirements.txt
+# FM_options (Day 6). Install with:  pip install -r requirements.txt
+# Last tested: Python 3.13, numpy 2.5, scipy 1.18, scikit-learn 1.10.0
+
+# Core, the same on every day of the course
 ipykernel
 numpy>=2.0
 pandas>=2.2
@@ -7,10 +9,12 @@ matplotlib>=3.8
 scipy>=1.11
 pytest>=8
 yfinance>=1.0
-# Notebook 9 (machine learning) only. The exact version is fixed because the numbers
-# quoted in that notebook come from networks trained with it. It installs
+
+# Extra for Day 6, used by notebook 9 (machine learning) only. The exact version is fixed because
+# the numbers quoted in that notebook come from networks trained with it. It installs
 # threadpoolctl, which the notebook also imports.
 scikit-learn==1.10.0
+
 # Optional and not installed by this file: the zero curve classes of Day 3
 # (FM_yield_curve). Notebook 7, section 2, gives the one-line install command. Without
 # them notebook 7 still runs and uses a flat rate.

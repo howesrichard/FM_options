@@ -11,12 +11,22 @@ ends with an AI session in which you run a whole delegation to an agent yourself
 One example runs through every notebook so that numbers can be compared across methods: share
 price 100, strike 100, one year to expiry, a risk-free rate of 5% and volatility of 20%.
 
+## The six days
+
+| Day | Repository | Subject |
+|---|---|---|
+| 1 | [FM_intro](https://github.com/howesrichard/FM_intro) | Python, pandas and Git: the tools for the rest of the course |
+| 2 | [FM_equity_research](https://github.com/howesrichard/FM_equity_research) | Data and valuation: prices, financial statements, a discounted cash flow model, Excel and a PDF report |
+| 3 | [FM_yield_curve](https://github.com/howesrichard/FM_yield_curve) | Classes, bank bills and bonds, and a zero curve bootstrapped from market yields |
+| 4 | [FM_momentum](https://github.com/howesrichard/FM_momentum) | Backtesting done properly, with momentum as the case study |
+| 5 | [FM_portfolio_optimisation](https://github.com/howesrichard/FM_portfolio_optimisation) | Building portfolios from data, and what goes wrong |
+| **6 (today)** | **[FM_options](https://github.com/howesrichard/FM_options)** | **Pricing options three ways, and an introduction to machine learning** |
+
 ## Before the day
 
-Day 6 of 6. Day 5 was FM_portfolio_optimisation.
-
-- **Pre-work**: the FM_intro app, completed before Day 1.
-- **Day 1 (FM_intro)**: writing functions, the `black_scholes_call` function, NumPy arrays, pandas
+- **Pre-work**: the [FM_intro app](https://howesrichard.github.io/FM_intro/python_basics_app/), completed before
+  Day 1: functions, loops, lists and dictionaries, the terminal and Git.
+- **Day 1 (FM_intro)**: importing your own module, the `black_scholes_call` function, NumPy arrays, pandas
   and Matplotlib.
 - **Day 2 (FM_equity_research)**: `assert` and `raise`, real data in a DataFrame, and how to specify
   a task for an AI assistant.
@@ -103,8 +113,8 @@ connects this morning's one-step argument to the formula.
 ## The lab
 
 **Day 6 Lab 1: Monte Carlo reproduces Black-Scholes** (11:55, 30 minutes, in pairs). You write your
-own Monte Carlo pricer that reports its standard error, test it across five strikes, and check a call
-and a put against each other with parity. The labs are not in this repository. The instructor
+own Monte Carlo pricer that reports its standard error, test it across five strikes, and check a
+call and a put against each other with parity. The labs are not in this repository. The instructor
 distributes the lab on the day; save it in this repository's top folder, beside the modules, so that
 its imports work. Git ignores it there, so your answers are not committed by accident.
 
@@ -126,8 +136,10 @@ version for when Copilot is not available.
 onward you may use them, for example GitHub Copilot or a chat assistant, on two conditions. You must
 understand your code and be able to explain any line of it when asked. And anything you submit must
 say how you used AI: which tool, for what, and how you checked the result. Never paste API keys,
-passwords or other people's personal information into an assistant. Today's AI session, at 15:46, is
-about running a whole delegation yourself and using these tools responsibly at work.
+passwords or other people's personal information into an assistant.
+
+Today's AI session, at 15:46, is about running a whole delegation yourself and using these tools
+responsibly at work.
 
 ## Getting started in a Codespace
 
@@ -212,7 +224,8 @@ still work. Rates are continuously compounded and written as decimals: 0.05 is 5
 
 ## Glossary additions
 
-These add to the glossaries of the earlier days.
+Terms new today. They add to the glossaries of the earlier days. The basics (ticker, library, module,
+notebook, Codespace) are in the FM_intro README.
 
 | Term | Meaning in this course |
 |---|---|
@@ -231,7 +244,7 @@ These add to the glossaries of the earlier days.
 | **delta, vega** | Change in option price per 1 change in the share price; per 1.00 change in volatility. |
 | **geometric Brownian motion (GBM)** | The model in which log returns are normal, independent between periods, with constant volatility. |
 | **Monte Carlo** | Estimating a price by averaging over simulated outcomes. |
-| **standard error** | The standard deviation of an estimate: sample standard deviation divided by the square root of the number of paths. |
+| **standard error** | The standard deviation of an estimate, which says how uncertain it is. For a Monte Carlo price: the sample standard deviation divided by the square root of the number of paths. |
 | **path-dependent option** | One whose payoff depends on prices before expiry, for example an Asian (average-price) option. |
 | **monitoring dates** | The dates on which a path-dependent option looks at the price. |
 | **implied volatility** | The volatility that makes the Black-Scholes formula return the market price. |
