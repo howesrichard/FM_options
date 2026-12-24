@@ -282,9 +282,26 @@ def test_pricers_reject_other_bad_input_before_drawing():
         monte_carlo_asian_call(S0, K, T, r, sigma, 0, 100, rng)
     with pytest.raises(ValueError, match="average"):
         monte_carlo_asian_call(S0, K, T, r, sigma, 12, 100, rng, average="median")
+    for bad_strike in (0, -5):
+        with pytest.raises(ValueError, match="K must be positive"):
+            monte_carlo_european(S0, bad_strike, T, r, sigma, 100, rng)
+        with pytest.raises(ValueError, match="K must be positive"):
+            monte_carlo_asian_call(S0, bad_strike, T, r, sigma, 12, 100, rng)
     assert rng.standard_normal() == np.random.default_rng(42).standard_normal()
 
 
 def test_pricers_work_with_two_paths():
-    price, standard_error = monte_carlo_european(S0, K, T, r, sigma, 2, np.random.default_rng(42))
-    assert price >= 0 and standard_error >= 0
+    # Two paths is the smallest run that has a standard error. Work both numbers
+    # out from the two draws with the formulas, not with the module's functions.
+    # The strike is low enough that both payoffs are positive whatever the draws.
+    low_strike = 50
+    price, standard_error = monte_carlo_european(S0, low_strike, T, r, sigma, 2, np.random.default_rng(42))
+    z = np.random.default_rng(42).standard_normal(2)
+    prices_at_expiry = S0 * np.exp((r - sigma ** 2 / 2) * T + sigma * np.sqrt(T) * z)
+    first, second = np.exp(-r * T) * (prices_at_expiry - low_strike)
+    assert first > 0 and second > 0
+    assert price == pytest.approx((first + second) / 2, rel=1e-12)
+    # For two numbers the sample standard deviation is |a - b| / sqrt(2),
+    # so the standard error is |a - b| / 2.
+    assert standard_error == pytest.approx(abs(first - second) / 2, rel=1e-12)
+    assert standard_error > 0

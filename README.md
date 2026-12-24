@@ -108,6 +108,8 @@ what to do when the answer is wrong.
   notebook's kernel is **Python 3**, then restart the kernel.
 - **Notebook 7 says the week 3 curve package was not found**: that is expected unless you ran the
   optional install step in that notebook. The notebook works without it and uses a flat rate.
+  If the install step itself reports that it cannot find `v1.0.0`, the tagged release of week 3
+  has not been published yet, and the flat rate is what you will see until it is.
 - **A simulation number differs from the text**: check the seed in `np.random.default_rng(...)`,
   then run **Restart Kernel and Run All** so the cells run in order.
 - **A test fails**: run `python3 -m pytest` from the repository root, not from inside `tests/`, and

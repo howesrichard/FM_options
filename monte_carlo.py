@@ -189,7 +189,7 @@ def monte_carlo_european(S0, K, T, r, sigma, n_paths, rng, option_type="call"):
     Parameters
     ----------
     S0 : share price today, positive
-    K : strike price
+    K : strike price, positive
     T : time to expiry in years, positive
     r : continuously compounded risk-free rate as a decimal
     sigma : annualised volatility as a decimal, positive
@@ -206,12 +206,13 @@ def monte_carlo_european(S0, K, T, r, sigma, n_paths, rng, option_type="call"):
     TypeError
         If rng is not a NumPy random generator.
     ValueError
-        If option_type is not "call" or "put", if n_paths is not a whole
-        number of at least 2, or for any reason simulate_terminal_prices
-        raises. Every check runs before a random number is drawn, so a
+        If option_type is not "call" or "put", if K is not positive, if
+        n_paths is not a whole number of at least 2, or for any reason
+        simulate_terminal_prices raises. Every check runs before a random number is drawn, so a
         call that raises leaves rng where it was.
     """
     option_type = _check_option_type(option_type)
+    _check_positive("K", K)
     _check_at_least_two_paths(n_paths)
     S_T = simulate_terminal_prices(S0, r, sigma, T, n_paths, rng)
     if option_type == "call":
@@ -232,7 +233,7 @@ def monte_carlo_asian_call(S0, K, T, r, sigma, n_steps, n_paths, rng, average="a
     Parameters
     ----------
     S0 : share price today, positive
-    K : strike price
+    K : strike price, positive
     T : time to expiry in years, positive
     r : continuously compounded risk-free rate as a decimal
     sigma : annualised volatility as a decimal, positive
@@ -251,13 +252,14 @@ def monte_carlo_asian_call(S0, K, T, r, sigma, n_steps, n_paths, rng, average="a
     TypeError
         If rng is not a NumPy random generator.
     ValueError
-        If average is not "arithmetic" or "geometric", if n_paths is not a
-        whole number of at least 2, or for any reason simulate_gbm_paths
-        raises. Every check runs before a random number is drawn, so a
+        If average is not "arithmetic" or "geometric", if K is not positive,
+        if n_paths is not a whole number of at least 2, or for any reason
+        simulate_gbm_paths raises. Every check runs before a random number is drawn, so a
         call that raises leaves rng where it was.
     """
     if average not in ("arithmetic", "geometric"):
         raise ValueError(f'average must be "arithmetic" or "geometric", got {average!r}')
+    _check_positive("K", K)
     _check_at_least_two_paths(n_paths)
     _, paths = simulate_gbm_paths(S0, r, sigma, T, n_steps, n_paths, rng)
     monitored = paths[1:]

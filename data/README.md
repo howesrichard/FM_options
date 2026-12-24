@@ -39,9 +39,12 @@ Caveats:           (1) 6,748 rows share their (expiry, strike, type) with one ot
                    series that expire on the same day were merged and the series name was dropped.
                    (2) 408 rows expire on the quote date. (3) Many Last Sale prices are stale and
                    lie outside the quoted bid and ask: use the mid price. (4) Index Spot is the
-                   index close, which is not taken at the same moment as the option quotes.
-                   Notebook 6 handles all four. Whether this file may be redistributed is for the
-                   course owner to confirm.
+                   index close, which need not have been taken at the same moment as the option
+                   quotes. (5) A few quotes that pass notebook 6's three filters are still too wide
+                   to use: the 2026-02-20 call at strike 5450 is quoted 897.5 bid, 977.5 ask.
+                   Notebook 6 handles the first four in its text and the fifth in the solution to
+                   exercise 4. Whether this file may be redistributed is for the course owner to
+                   confirm.
 
 ### zero_curve_2026-12-16.csv
 What it is:        The zero curve you bootstrapped in week 3 (FM_yield_curve): Australian dollar
