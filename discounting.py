@@ -1,15 +1,15 @@
-"""Discount factors from the week 3 zero curve, with a flat-rate fallback.
+"""Discount factors from the Day 3 zero curve, with a flat-rate fallback.
 
 Taught in notebook 7 (7_discounting_with_a_curve.ipynb). Import it from a
 notebook with:
 
     from discounting import CURVE_AVAILABLE, load_zero_curve, curve_discount_factor
 
-The curve object is the ZeroCurve class you wrote in week 3 (FM_yield_curve).
-It is an optional extra: if the week 3 package is installed, ZeroCurve is
+The curve object is the ZeroCurve class you used on Day 3 (FM_yield_curve).
+It is an optional extra: if the Day 3 package is installed, ZeroCurve is
 imported from it; if not, CURVE_AVAILABLE is False and the two curve_
 functions still work with a single flat rate. INSTALL_COMMAND holds the
-command that installs the week 3 package.
+command that installs the Day 3 package.
 
 Conventions: every rate is continuously compounded, as a decimal a year;
 every time is in years. The curve file is found relative to this module, so
@@ -26,7 +26,7 @@ CURVE_FILE = os.path.join(DATA_DIR, "zero_curve_2026-12-16.csv")
 INSTALL_COMMAND = 'pip install "fm-yield-curve @ git+https://github.com/howesrichard/FM_yield_curve@v1.0.0"'
 
 try:
-    from curve_classes_and_functions import ZeroCurve   # the class written in week 3 (FM_yield_curve)
+    from curve_classes_and_functions import ZeroCurve   # the class from Day 3 (FM_yield_curve)
     CURVE_AVAILABLE = True
 except ImportError:
     ZeroCurve = None
@@ -34,16 +34,16 @@ except ImportError:
 
 
 def _require_curve_package():
-    """Raise ImportError with the install command if the week 3 package is missing."""
+    """Raise ImportError with the install command if the Day 3 package is missing."""
     if not CURVE_AVAILABLE:
         raise ImportError(
-            "the week 3 curve package (fm-yield-curve) is not installed. To install it: "
+            "the Day 3 curve package (fm-yield-curve) is not installed. To install it: "
             + INSTALL_COMMAND
         )
 
 
 def load_zero_curve(path=None):
-    """Load a zero curve from a CSV file into a week 3 ZeroCurve.
+    """Load a zero curve from a CSV file into a Day 3 ZeroCurve.
 
     The file needs the columns maturity_years and zero_rate. Each row is
     added with curve.add_zero_rate(maturity, rate), in increasing order of
@@ -53,16 +53,16 @@ def load_zero_curve(path=None):
     Parameters
     ----------
     path : path of the CSV file; None means the committed file CURVE_FILE,
-        a copy of the curve bootstrapped in week 3
+        a copy of the curve bootstrapped on Day 3
 
     Returns
     -------
-    A ZeroCurve object (the week 3 class).
+    A ZeroCurve object (the Day 3 class).
 
     Raises
     ------
     ImportError
-        If the week 3 package is not installed (CURVE_AVAILABLE is False).
+        If the Day 3 package is not installed (CURVE_AVAILABLE is False).
         The message gives the install command.
     """
     _require_curve_package()
@@ -76,7 +76,7 @@ def load_zero_curve(path=None):
 
 
 def flat_zero_curve(rate, max_maturity=30.0):
-    """Build a week 3 ZeroCurve that has the same zero rate at every maturity.
+    """Build a Day 3 ZeroCurve that has the same zero rate at every maturity.
 
     Parameters
     ----------
@@ -90,7 +90,7 @@ def flat_zero_curve(rate, max_maturity=30.0):
     Raises
     ------
     ImportError
-        If the week 3 package is not installed (CURVE_AVAILABLE is False).
+        If the Day 3 package is not installed (CURVE_AVAILABLE is False).
         The message gives the install command.
     """
     _require_curve_package()
@@ -103,10 +103,10 @@ def curve_discount_factor(T, curve=None, flat_rate=None):
     """Value today of 1 paid at time T, from a zero curve or from one flat rate.
 
     With no curve (curve=None) the result is exp(-flat_rate * T). This is the
-    fallback used when the week 3 package is not installed.
+    fallback used when the Day 3 package is not installed.
 
     With a curve, the result comes from the curve, with two rules at the ends
-    (the same rules as week 3):
+    (the same rules as on Day 3):
     - from 0 up to the first node the zero rate is flat at the first node's
       rate, so the result is exp(-first_rate * T);
     - beyond the last node the function refuses to guess and raises an error.
@@ -114,7 +114,7 @@ def curve_discount_factor(T, curve=None, flat_rate=None):
     Parameters
     ----------
     T : time of the payment in years, 0 or more
-    curve : a week 3 ZeroCurve, or None to use flat_rate
+    curve : a Day 3 ZeroCurve, or None to use flat_rate
     flat_rate : the rate used when curve is None, continuously compounded,
         as a decimal a year; ignored when a curve is given
 
@@ -159,7 +159,7 @@ def curve_zero_rate(T, curve=None, flat_rate=None):
     Parameters
     ----------
     T : time in years, positive
-    curve : a week 3 ZeroCurve, or None to use flat_rate
+    curve : a Day 3 ZeroCurve, or None to use flat_rate
     flat_rate : the rate used when curve is None, continuously compounded,
         as a decimal a year; ignored when a curve is given
 

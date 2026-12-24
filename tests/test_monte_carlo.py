@@ -18,7 +18,7 @@ from monte_carlo import (
     simulate_terminal_prices,
 )
 
-# The week's standard example.
+# The day's standard example.
 S0, K, T, r, sigma = 100, 100, 1, 0.05, 0.20
 BLACK_SCHOLES_CALL = 10.450584
 BLACK_SCHOLES_PUT = 5.573526

@@ -13,7 +13,7 @@ from black_scholes import (
     implied_volatility,
 )
 
-# The week's standard example.
+# The day's standard example.
 S0, K, T, r, sigma = 100, 100, 1, 0.05, 0.20
 
 
@@ -50,8 +50,8 @@ def test_scalar_results_behave_as_floats():
     assert isinstance(black_scholes_vega(S0, K, T, r, sigma), float)
 
 
-def test_week_1_examples_still_work():
-    # Week 1 called the function with keywords S, K, T, r, sigma.
+def test_day_1_examples_still_work():
+    # Day 1 called the function with keywords S, K, T, r, sigma.
     price, delta = black_scholes_call(S=100, K=95, T=1, r=0.05, sigma=0.20)
     assert price == pytest.approx(13.346465, abs=1e-6)
     assert delta == pytest.approx(0.727897, abs=1e-6)

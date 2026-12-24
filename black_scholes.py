@@ -8,7 +8,7 @@ notebook 6 (6_implied_volatility.ipynb). Import it from a notebook with:
 Conventions used by every function in this file:
 
 - S is the share price today (written S0 in the notebooks' formulas; the
-  parameter keeps the name S that week 1 used, so week 1 calls still work).
+  parameter keeps the name S that Day 1 used, so Day 1 calls still work).
 - K is the strike price, in the same currency as S.
 - T is the time to expiry in years.
 - r is the continuously compounded risk-free rate as a decimal a year.
@@ -93,7 +93,7 @@ def black_scholes_call(S, K, T, r, sigma):
     -------
     A tuple (price, delta): the call price and its delta, which is
     N(d1), the sensitivity of the price to a small change in S.
-    This is the same interface as black_scholes_call in week 1.
+    This is the same interface as black_scholes_call on Day 1.
 
     Raises
     ------

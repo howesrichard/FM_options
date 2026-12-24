@@ -11,7 +11,7 @@ import pytest
 from binomial import binomial_price, binomial_tree, crr_parameters, plot_binomial_tree
 from black_scholes import black_scholes_call, black_scholes_put
 
-# The week's standard example.
+# The day's standard example.
 S0, K, T, r, sigma = 100, 100, 1, 0.05, 0.20
 
 

@@ -1,10 +1,133 @@
 # Content review: FM_options (options, Black-Scholes, GBM and Monte Carlo)
 
-Content of `main` at commit `0ebea02` (27 January 2026, "remove option pricing from GBM"). Review date 23 December 2026. This file merges two independent reviews: a content review (runnability, pedagogy, sequencing, polish) and a finance and mathematics correctness review. When the review was written nothing in the repository had been changed other than adding this file, and nothing had been fixed. The findings are kept as written; the section "Status after the rewrite" at the end of this file, added after the rewrite, says what was done about each. The notebooks were judged as a student who has completed only the reviewed FM_intro (week 1) would meet them.
+Reviewed 23 December 2026. Content reviewed is `main` as it stood before the review, called "the pre-review version" below. This file merges two independent reviews: a content review (runnability, pedagogy, sequencing, polish) and a finance and mathematics correctness review. When the review was written nothing in the repository had been changed other than adding this file, and nothing had been fixed. The findings were then acted on, and the status section directly below says what was done about each one. They are kept as written, apart from small edits to wording that no longer applied. The notebooks were judged as a student who has completed only the reviewed FM_intro (week 1) would meet them.
+
+## Status after the rewrite (24 December 2026)
+
+Every finding below was acted on except one, which is a question about a file and not a fault. The work was done in two steps: a rebuild of the whole repository (eight new notebooks, five modules with tests and three committed data files, replacing the two old notebooks, the `archive/` folder and `.vscode/`); and a refit from self-study to one taught day, which split the taught notebooks into Part A (in class) and Part B (after class), added a machine learning notebook and moved AI use into an AI session. The table says what was done about each finding and where it is now. The finding text further down is kept, so its file names and cell numbers refer to the old files, which no longer exist.
+
+Short names in this table: NB1 to NB9 are the notebooks (`1_payoffs_and_parity`, `2_binomial_model`, `3_black_scholes`, `4_simulating_share_prices`, `5_monte_carlo_pricing`, `6_implied_volatility`, `7_discounting_with_a_curve`, `8_extensions_optional`, `9_machine_learning_prices_an_option`) and AI5 is `ai_session/AI_5_capstone_and_responsible_use`; "s" is a section of Part A, "G" a section of Part B, and "ex" an exercise. NB4, NB7 and NB8 are after class as a whole, so their sections are all "s". "Done differently" means that something the finding was about was dropped and not repaired.
+
+Of the 70 findings, 67 are done, 2 are done differently, 1 is for the owner to confirm and none is not done.
+
+| ID | Status | What was done |
+|---|---|---|
+| E1 | Done | `simulate_gbm_paths` puts `S0` in row 0 and cumulates `n_steps` draws. NB4 s3 asserts that the loop path equals the cumulative-sum path. The bug survives only as the labelled find-the-bug exercise (NB4 ex 5). |
+| E2 | Done | `rng` is a required argument of every function that draws (`TypeError` for an integer, tested). NB5 s4 runs one generator three times and prints 10.3452, 10.7439 and 10.6588. |
+| E3 | Done | NB3 s4 gives the agreed wording for N(d2) and N(d1), and says that N(-d1) is neither the risk-neutral probability of exercise nor a real-world probability. NB5 s2 checks N(d2) against a simulated frequency. |
+| E4 | Done | NB3 s4: `S0 N(d1)` is a present value. |
+| E5 | Done | The comment block is gone. NB3 s4 explains d1 and d2 in sentences, and NB3 G1 recomputes d2 from its sentence. |
+| E6 | Done | NB4 s8, property 3. |
+| E7 | Done | NB4 s8, properties 1 and 2 and the note on wording. |
+| E8 | Done | `"Call"` is accepted and `"c"` raises `ValueError` (NB3 s5, tests). |
+| E9 | Done | NumPy functions, arrays accepted, `ValueError` for `T = 0`, `sigma = 0` and `S = -1` (NB3 G2, tests). |
+| E10 | Done | README rewritten, and again for the taught day, with the course's standard AI paragraph. |
+| E11 | Done | `requirements.txt` lists what the notebooks import, with scikit-learn (for NB9) at a fixed version. |
+| E12 | Done | NB4 s3 calls the step exact and not an approximation; NB5 G5 compares it with a true Euler step. |
+| E13 | Done | NB1 s2 defines European and American exercise and says which the formula prices; NB2 G7 prices the American put. |
+| E14 | Done | NB4 s4: mean and median, in words and by simulation. |
+| E15 | Done | The archive was deleted. NB8 s4 draws whole paths and says why a barrier option has no payoff diagram. |
+| E16 | Done | The archive was deleted. One barrier type remains, described once (NB8 s4). |
+| E17 | Done differently | The archive was deleted and the lookback options were not brought back. |
+| E18 | Done | The archive was deleted. All simulated paths start at `S0`. |
+| E19 | Done | NB8 s4 says "estimated price" and "risk-neutral probability". |
+| E20 | Done | The picture is redrawn from node probabilities (NB2 G6). `dt` is named correctly, and NB2 G3 shows why steps are counted with `round` and not `int`. |
+| E21 | Owner to confirm | The spreadsheet was deleted with the archive. Whether it is still wanted for a lecture is not known. |
+| G1 | Done | NB2: one step in class (s1, s2); the tree, convergence and the American put after class (G2 to G7). |
+| G2 | Done | NB2 s2 (replication, and what `p` is) and NB5 s2 (four growth rates, one of which gives the right price). |
+| G3 | Done | NB1 s2, with moneyness, intrinsic value and time value worked through in NB1 G1. |
+| G4 | Done | NB1 s4, s5 and G2; exercises 2, 4 and 5. |
+| G5 | Done | NB1 s6; the put formula in NB3 s4; parity is asserted in NB1, NB2, NB3, NB5 and NB7. |
+| G6 | Done | NB5 s5 (standard error, 95% interval) and G2 (convergence). |
+| G7 | Done | NB5 G4, an Asian call. |
+| G8 | Done | Delta and vega in NB3 s8, s9 and G4; implied volatility in NB6; the other Greeks and hedging in NB8. |
+| G9 | Done | NB4 s2 to s4. The stochastic differential equation is shown once, with a plain reading. |
+| G10 | Done | NB4 s9, on `data/bhp_prices.csv`. |
+| G11 | Done | NB3 s2; where the assumptions fail, NB4 s9 and NB6 s7. |
+| G12 | Done | New Python is introduced at first use or carries a pointer to the day that taught it. |
+| G13 | Done | Day 6 Lab 1 is done in class at 11:55 and distributed by the instructor; the README and NB5 lead to it. There is no assessed task on this day. |
+| G14 | Done | NB5 G1, "Why one step was enough". |
+| G15 | Done | Monitoring is stated for the Asian option (NB5 G4) and measured for the barrier option (NB8 s4). |
+| G16 | Done differently | The archive was deleted and the spread option was not brought back. |
+| G17 | Done | NB2 and NB5 G4 cover what the archive lacked. |
+| S1 | Done | Nine notebooks in one sequence and an AI session. Six are taught in class, three are wholly after class. |
+| S2 | Done | NB3 s1 opens with the formula the reader already has. |
+| S3 | Done | One `black_scholes.py`. Versions written in a notebook are steps on the way and are checked against the module. |
+| S4 | Done | NB4 s3 and s5 run each version as soon as it is written. |
+| S5 | Done | Pricing by simulation is its own notebook (NB5). |
+| S6 | Done | The archive and `.vscode/` were deleted. |
+| P1 | Done | NB1 has six exercises, NB2 to NB7 five each, NB8 and NB9 three each, all with collapsed solutions. Part A of each taught notebook has predictions and typed hands-on steps. |
+| P2 | Done | Objectives, "Before you start", a recap and "Next" in every notebook; an "In class today" box in the taught ones. |
+| P3 | Done | NB1 s1, a fund that wants insurance. |
+| P4 | Done | NB3 s4: every symbol is defined before the formula uses it. |
+| P5 | Done | NB3 s6 and s7. |
+| P6 | Done | Plotting code is in the cells. Only `plot_binomial_tree` is a function. |
+| P7 | Done | NB4 s5. |
+| P8 | Done | NB4 s6, with the reuse of the same draws explained. |
+| P9 | Done | NB4 s7, with a shared axis and the mean and median marked. |
+| P10 | Done | `S0 = 100` everywhere, seeded, with no fixed axis limits. |
+| P11 | Done | Docstrings in place of line-by-line comments. |
+| P12 | Done | The archive was deleted. NB8 s4 says that the barrier must be on the far side of the share price. |
+| P13 | Done | The archive was deleted. NB8 s4 prices one barrier option with one payoff pattern. |
+| X1 | Done | Every notebook is executed in order from a fresh kernel, with a plain `python3` kernelspec. |
+| X2 | Done | One form of mathematics markup, `$...$`. |
+| X3 | Done | The unused imports are gone. The `yfinance` import sits inside the switched-off live-data cell of NB4. |
+| X4 | Done | No mutable default argument in any module. |
+| X5 | Done | Text rewritten. |
+| X6 | Done | Double quotes in all code, with single quotes only inside f-strings. |
+| X7 | Done | "Share" and "expiry" throughout; "maturity" only for bills, bonds and the curve. |
+| X8 | Done | Text rewritten. |
+| X9 | Done | NB1 s3 explains `fig, axes`, with a pointer to Day 4. |
+| X10 | Done | No Unicode subscripts or Greek letters in code. |
+| X11 | Done | `.gitignore` rewritten. |
+| X12 | Done | `.vscode/` deleted; a devcontainer installs `requirements.txt`. |
+| X13 | Done | `n_steps` and `n_paths` throughout, and one docstring style. |
+
+The nine questions under "Decisions needed" were settled as follows.
+
+| Decision | Status | Outcome |
+|---|---|---|
+| D1 | Done | Self-contained: every topic is taught in this repository. The lab is distributed separately. |
+| D2 | Done | In. The refit keeps the one-step argument in class and the tree after class. |
+| D3 | Done | Delta and vega in class; the other Greeks, the surface, hedging and a barrier option after class (NB8). |
+| D4 | Done | Option (a): Day 1's `black_scholes_call` is unchanged, with `black_scholes_put`, `black_scholes` and the Greeks beside it in one module. |
+| D5 | Done | The folder was deleted. In-out parity is in NB8 s4 and the picture of the tree in NB2 G6. Whether the spreadsheet is wanted is E21. |
+| D6 | Done | `np.random.default_rng`, passed as an argument, everywhere. |
+| D7 | Done | `FM_options`, Day 6 of six. Continuous compounding and discount factors are assumed from Day 3. |
+| D8 | Not applicable | Does not apply to this version. |
+| D9 | Done | Option (a), with the Euler comparison as after-class material (NB5 G5). |
+
+### Not done, or done differently
+
+- **E17 and G16, lookback and spread options**: not brought back. One path-dependent option (Asian, NB5 G4) and one barrier option (NB8 s4) carry the ideas.
+- **E21, the spreadsheet**: deleted with the archive. If it is still used in a lecture, it needs its discounting corrected first.
+- **The Day 3 curve is after class.** NB7 discounts today's options with it. The refit left it out of the timetable because it needs an optional package and nothing later depends on it.
+- **The tag `v1.0.0` of FM_yield_curve**, which NB7's optional install command needs, does not exist yet. Until it does, NB7 runs on its flat-rate path: its curve comparison shows zero differences, and running it again replaces the saved curve outputs with flat-rate ones. The notebook and the README say so.
+- **One quote that is too wide passes the cleaning.** The 20 February 2026 call at strike 5450 is quoted 897.5 bid, 977.5 ask. It passes the three filters of NB6 and pulls that expiry's parity fit (implied rate 4.81% with it, 4.53% without). The solution to NB6 ex 4 finds and explains it, and `data/README.md` lists it. Its effect on the surface in NB8 was measured at no more than 0.0004 in implied volatility. A fourth filter would change the 14,900 cleaned rows and the numbers that follow, so none was added.
+- **The option chain's source, retrieval date and quote time** are not recorded in the file. `data/README.md` says so.
+- **Style**: the solutions of NB4 explain themselves in comments inside the code, where the other notebooks use prose after it. The comments are correct.
+
+### How the rewrite was checked
+
+The rebuild (before the refit), on 23 and 24 December 2026:
+
+- Each of the eight notebooks then in the repository was executed from a fresh kernel, offline, with no `--allow-errors`, and its stored outputs were compared with the fresh ones. All 38 collapsed solutions were executed.
+- Three rounds of independent verification, by reviewers who wrote none of the material, recomputed the printed numbers with their own code: Black-Scholes prices and Greeks, the trees, the simulations seed for seed, the parity fits and implied volatilities from the raw option quotes, and the curve. Round 1 found two wrong statements, about N(-d1) and about which expiries the cleaning removes; both were corrected and the corrections checked in round 2. Round 3 found no error in a number or a statement of finance.
+
+The refit from self-study to one of six taught days, on 24 December 2026:
+
+- **What changed.** Sections moved to Part B whole, and changes to moved text are limited to numbering, pointers, linking sentences and "week" wording. A comparison of every cell before and after found no lost content. New material: the hands-on steps in Part A of NB1, NB2, NB3, NB5 and NB6, exercise 1 of NB1, NB9, and the AI session.
+- **Runs.** Every notebook and AI5 was executed from a fresh kernel, whole and, for the taught ones, as a copy cut off at the Part B heading (`tools/check_in_class_path.py`). The only errors are in cells tagged `raises-exception`; the failing `pytest` report in AI5 is deliberate. The collapsed Python solutions of all ten were executed in place; the one error is the intended `ValueError` of NB7 ex 4. NB7 was also run with the Day 3 package made unavailable.
+- **AI session.** The finished tests for the three cards pass on the course's own functions. The seven faulty versions in its table of faults were rebuilt separately, and each fails, or passes, the checks as the table says.
+- **Tests.** `python -m pytest`: 189 tests pass with the Day 3 package; 162 pass and 27 are skipped without it. Six of the tests run Part A of NB9 and check its headline numbers.
+- **Pointers.** `tools/check_pointers.py` finds a heading or file for every pointer inside the repository.
+- **Not checked yet**: independent verification of the refit; a real Codespace; GitHub Copilot itself; Python versions other than 3.13; the live download in NB4; the timings with a class.
+
+## The review
 
 Abbreviations: nb0 = `0_introduction_to_options.ipynb`, nb1 = `1_geometric_brownian_motion.ipynb`, binom = `archive/binomial_path_visualisation.ipynb`, exotic = `archive/old_exotic_options.ipynb`. Cell indices are 0-based over all cells (markdown and code).
 
-Finding IDs: **E** errors, **G** gaps, **S** sequencing and structure, **P** pedagogy, **X** polish. Findings about the live notebooks are in sections 1 to 5. Findings about `archive/` are kept apart in section 6, because the future of that folder is undecided (decision D5); they use the same ID scheme and continue the numbering. Appendix A maps every ID in the two source reviews to an ID here.
+Finding IDs: **E** errors, **G** gaps, **S** sequencing and structure, **P** pedagogy, **X** polish. Findings about the live notebooks are in sections 1 to 5. Findings about `archive/` are kept apart in section 6, because the future of that folder was undecided at the time (decision D5); they use the same ID scheme and continue the numbering. Appendix A maps every ID in the two source reviews to an ID here.
 
 Counts: **E 21** (14 live, 7 archive), **G 17** (14 live, 3 archive), **S 6** (5 live, 1 archive), **P 13** (11 live, 2 archive), **X 13** (all live). Total 70.
 
@@ -16,7 +139,6 @@ Counts: **E 21** (14 live, 7 archive), **G 17** (14 live, 3 archive), **S 6** (5
 - **No image file exists in the repository.** `git ls-files` lists 11 files and none is an image; no notebook contains `![...]`, `<img>` or an attachment. The only images are PNGs embedded in cell outputs.
 - **Ran**: the repository was copied to a scratch directory, a venv made (Python 3.13.18), `pip install -r requirements.txt` plus jupyter, nbconvert and ipykernel. Resolved versions: numpy 2.5.5, pandas 3.1.2, scipy 1.18.1, matplotlib 3.11.2, seaborn 0.13.2, networkx 3.7. All four notebooks were executed from a fresh kernel with `jupyter nbconvert --to notebook --execute --allow-errors`.
 - **Extra checks run**: variance of each step of `gbm_direct` against `gbm_iterative`; 200 reruns of `monte_carlo_call`; the hidden seed dependence of nb1 cell 21; edge cases and typos on `black_scholes`; put-call parity; N(d1) and N(d2) against a simulated in-the-money frequency.
-- **Other branches**: `git ls-remote --heads origin`, `git fetch origin 2025 jason`, `git log`, `git diff --stat`, and the branch notebooks read with `git show` (not checked out, not executed).
 - **Compared with FM_intro**: `6_working_with_functions.ipynb` section 10 (Black-Scholes capstone), `finance_tools.py`, and `8_using_libraries.ipynb` (what NumPy and Matplotlib a student already has).
 
 ### Finance and mathematics review
@@ -32,7 +154,6 @@ Where the two reviews gave different facts, the notebook JSON was parsed and the
 
 - The notebooks were not run on a Codespace (Python 3.14). Rendering in VS Code and on GitHub was judged by reading, not by opening them there.
 - `archive/Monte & Black Scholes.xlsx` was not opened in Excel. Its formulas were read with openpyxl by the content review; the finance review did not examine it.
-- Branch notebooks (`jason`, `2025`) were read, not executed.
 - Stored chart images were not inspected pixel by pixel; the code that produces them was checked and re-run.
 - The closed-form barrier and lookback formulas used as benchmarks were coded from memory of the standard references. The barrier values are corroborated by discrete Monte Carlo through the BGK adjustment (agreement within 1 to 2 standard errors). The continuous lookback values are corroborated only by the expected sign and size of the discrete-monitoring gap, and were not cross-checked against a second source.
 
@@ -60,9 +181,9 @@ No animation or HTML output exists in any notebook: `FuncAnimation` and `HTML` a
 
 ## Overall assessment
 
-Everything runs. That is the good news, and it is nearly all of it. What is on `main` is not a week of teaching; it is the remains of one. In January 2026 a series of commits deleted the binomial pricing notebook, the barrier options notebook, delta hedging, the Asian option module, the Greeks and implied volatility functions, the project task sheet and the Monte Carlo lab (one commit says the lab is "to be moved to fm_labs"). What is left is two notebooks with about 20 minutes of reading, no exercise of any kind, no objectives, no recap, and a README that still describes a repository about "binomial and monte-carlo methods" when `main` contains no binomial content at all and nine lines of Monte Carlo.
+Everything runs. That is the good news, and it is nearly all of it. What is on `main` is not a week of teaching; it is the remains of one. It has no binomial pricing, no barrier or Asian option, no delta hedging, and no Greeks or implied volatility functions. There are two notebooks with about 20 minutes of reading, no exercise of any kind, no objectives, no recap, and a README that still describes a repository about "binomial and monte-carlo methods" when `main` contains no binomial content at all and nine lines of Monte Carlo.
 
-The single most important decision is therefore not a finding but a question of scope (D1): what is this week supposed to teach, and where do the lab and project now live? Until that is answered a rewrite cannot be planned. The best raw material for a rebuild is on the `jason` branch, not in `archive/`.
+The single most important decision is therefore not a finding but a question of scope (D1): what is this week supposed to teach? Until that is answered a rewrite cannot be planned.
 
 On correctness, the core formulas are right. The Black-Scholes call and put, d1 and d2, put-call parity, the GBM solution, `gbm_iterative`, `gbm_multiple_paths` and `monte_carlo_call` all agree with independent implementations (see "Verified correct"). The errors are in one simulation function and in the words around the formulas.
 
@@ -86,7 +207,7 @@ Within the two live notebooks the main problems are:
 | E4 | nb0 cell 4, "The term $ S_0 N(d_1) $ represents the expected value of receiving the stock at expiration"; cell 5 comments "S * N(d1): Expected value of stock if option is exercised" and "N(-d1): Probability of delivering stock (negative delta)" | S0·N(d1) is a **present value**: e^(−rT) E^Q[S_T 1{S_T > K}], not an expected value at expiry. Check: undiscounted E^Q[S_T 1{S_T > K}] = 67.02, discounted 63.76 (Monte Carlo), S0·N(d1) = 63.68. N(−d1) = 0.363 is not a probability of delivery under the pricing measure (that is N(−d2) = 0.440); the put delta is −N(−d1) = −0.363 (confirmed by finite difference). | Loose statements that a strong student will find inconsistent with the next line ("is the present value of paying the strike"). | "S0·N(d1) is the present value of receiving the share if the option is exercised." Reword the two comments, or cut the interpretation to what can be stated exactly. | Ran (numbers); statement read |
 | E5 | nb0 cell 5, comments "log(S/K): Log return from current price to strike (moneyness)", "(r + 0.5 * sigma**2) * T: Expected drift with volatility adjustment", "d1 represents the number of standard deviations the stock price is expected to move, normalized by volatility", "d2 adjusts d1 by subtracting one standard deviation / This accounts for the risk-neutral probability" | The line-by-line commentary added in January 2026 is partly wrong and partly meaningless. (a) The log return from S to K is ln(K/S), the opposite sign; ln(S/K) is log-moneyness. (b) The risk-neutral expected log drift is (r − ½σ²)T, which appears in d2; the plus sign in d1 belongs to the share measure. As written it invites the student to think the expected log return is r + ½σ². (c) d1 is not "the number of standard deviations the stock is expected to move". d2 is the number of standard deviations by which the risk-neutral expected log price, ln S + (r − ½σ²)T, exceeds ln K; d1 is the same quantity with drift r + ½σ². (d) "This accounts for the risk-neutral probability" is vague. | About 40 lines of comment that look authoritative and teach nothing checkable. | Replace with: d2 = [ln(S/K) + (r − ½σ²)T] / (σ√T) is how many standard deviations the expected log price is above the log strike; d1 = d2 + σ√T. Or cut the block to a few accurate lines (see also P11). | Read |
 | E6 | nb1 cell 2, "5. **Constant relative volatility**: The standard deviation of returns is proportional to price." | Back to front. Under GBM the standard deviation of **returns** is constant; it is the standard deviation of **price changes** that is proportional to price. | Stated as a defining property. | "The volatility of returns is constant, so the typical dollar move is proportional to the price." | Read |
-| E7 | nb1 cell 2, "1. **Log-normality**: The logarithm of price changes follows a normal distribution.   This is because the cont compounded returns are normally distributed." and "4. **Independent increments**: Changes over non-overlapping time intervals are independent." | (a) Price changes can be negative, so their logarithm is undefined. Correct: the price S_t is lognormal; the log price ratio ln(S_t/S_s) (the continuously compounded return) is normal with mean (mu − σ²/2)(t − s) and variance σ²(t − s). The second sentence, added in the last commit, restates the first as its own cause. (b) Independent increments holds for Brownian motion and for log returns of GBM, but is false for price changes of GBM, whose size scales with the current level. Simulation (100,000 paths, two half-years): corr(first price change, absolute second price change) = 0.17; for log changes it is −0.001. (c) Absent from the list: prices stay strictly positive (mentioned only later, as "non-negative", in cell 18). | The first property listed, and the one the rest of the notebook relies on. | "Log returns ln(S_t / S_0) are normally distributed, so the price S_t is lognormally distributed and cannot go negative." "Log returns over non-overlapping intervals are independent." Add strict positivity. | Ran (correlation); statements read |
+| E7 | nb1 cell 2, "1. **Log-normality**: The logarithm of price changes follows a normal distribution.   This is because the cont compounded returns are normally distributed." and "4. **Independent increments**: Changes over non-overlapping time intervals are independent." | (a) Price changes can be negative, so their logarithm is undefined. Correct: the price S_t is lognormal; the log price ratio ln(S_t/S_s) (the continuously compounded return) is normal with mean (mu − σ²/2)(t − s) and variance σ²(t − s). The second sentence restates the first as its own cause. (b) Independent increments holds for Brownian motion and for log returns of GBM, but is false for price changes of GBM, whose size scales with the current level. Simulation (100,000 paths, two half-years): corr(first price change, absolute second price change) = 0.17; for log changes it is −0.001. (c) Absent from the list: prices stay strictly positive (mentioned only later, as "non-negative", in cell 18). | The first property listed, and the one the rest of the notebook relies on. | "Log returns ln(S_t / S_0) are normally distributed, so the price S_t is lognormally distributed and cannot go negative." "Log returns over non-overlapping intervals are independent." Add strict positivity. | Ran (correlation); statements read |
 | E8 | `black_scholes.py` line 19 and nb0 cell 5, `if option_type == 'call': ... else:` | Anything that is not exactly `'call'` is priced as a put, silently. `black_scholes(100, 100, 1, 0.05, 0.2, 'Call')` returns 5.5735, the put price. | The classic silent wrong answer; a student who types `'Call'` or `'c'` gets a plausible number. FM_intro taught `ValueError` and `raise`. | `elif option_type == "put": ... else: raise ValueError(...)`. Use it as a teaching point. | Ran (both reviews) |
 | E9 | `black_scholes.py` and both notebook Black-Scholes functions | No handling of T = 0, sigma = 0 or S = 0 (`ZeroDivisionError`, `ZeroDivisionError`, `ValueError: math domain error`), and the `math`-based version rejects arrays (`TypeError: only 0-dimensional arrays can be converted to Python scalars`), so it cannot be used to plot price against spot, which is the obvious next step; nb1's version uses NumPy and does accept arrays. The docstring in the `.py` file is terser than the notebook copy and does not say that sigma and r are annual decimals and T is in years. | Not an error for the inputs shown, but the first things a student will try (an option at expiry, a price curve) fail with an unhelpful message. | Use `np.log`, `np.exp`, `np.sqrt` so arrays work; state units and the valid input range in the docstring; optionally return intrinsic value at T = 0. | Ran |
 | E10 | `README.md`, "# FM_binomial_monte / For the teaching of use of binomial and monte-carlo methods to understand derivative valuation and other topics" | The whole README is two lines, names a different repository, and promises binomial methods that `main` does not contain. | A student landing on the repository has no idea what to open, in what order, or how to set up. | Rewrite to the FM_intro README standard: who it is for, getting started on Codespaces, map of notebooks with times, prerequisites (FM_intro notebooks 6 and 8), glossary additions. | Read |
@@ -99,19 +220,19 @@ Within the two live notebooks the main problems are:
 
 | ID | Where | Issue | Why it matters | Suggested fix | Checked |
 |---|---|---|---|---|---|
-| G1 | Whole repository | **No binomial model**, and therefore no early exercise and no convergence to Black-Scholes. The README says the repository exists to teach it. `1_binomial_pricing_model.ipynb` was deleted on 25 January 2026 (commit `4c8782a`); the only trace on `main` is a 3-cell path picture in `archive/`, which prices nothing (G17). For reference, an independent CRR tree converges as expected: European call 10.2534, 10.4306, 10.4486, 10.4502 at 10, 100, 1,000 and 5,000 steps against 10.4506. | The binomial tree is where a finance student can see replication and risk-neutral probability, with arithmetic they can do by hand. Without it, "risk-neutral measure" in nb1 cell 18 is an assertion. | Restore and finish the branch notebook (D1, D2): one-step tree by hand, replication, risk-neutral p, multi-step backward induction, CRR with a risk-free rate, convergence to Black-Scholes as N grows, American put as the payoff of having a tree. | Read (absence); ran (reference tree) |
+| G1 | Whole repository | **No binomial model**, and therefore no early exercise and no convergence to Black-Scholes. The README says the repository exists to teach it. The only trace is a 3-cell path picture in `archive/`, which prices nothing (G17). For reference, an independent CRR tree converges as expected: European call 10.2534, 10.4306, 10.4486, 10.4502 at 10, 100, 1,000 and 5,000 steps against 10.4506. | The binomial tree is where a finance student can see replication and risk-neutral probability, with arithmetic they can do by hand. Without it, "risk-neutral measure" in nb1 cell 18 is an assertion. | A binomial notebook (D1, D2): one-step tree by hand, replication, risk-neutral p, multi-step backward induction, CRR with a risk-free rate, convergence to Black-Scholes as N grows, American put as the payoff of having a tree. | Read (absence); ran (reference tree) |
 | G2 | nb1 cell 18, "The Black-Scholes model uses GBM under the **risk-neutral measure**, where the drift \( \mu \) is replaced by the risk-free rate \( r \). This ensures that the expected return of the stock matches the risk-free rate in a no-arbitrage market." | **Risk-neutral pricing, the idea that connects every part of the week, is one imprecise paragraph.** It should say that this is a pricing device justified by replication: the option can be hedged with the share, so its price does not depend on mu. It does not claim that shares really earn r. Nothing explains why mu may be replaced by r. Further imprecision in the same cell: the SDE reuses the same `dW_t` as the real-world one, but under the risk-neutral measure it is a different Brownian motion; "The Black-Scholes formula ... is derived by solving the partial differential equation associated with GBM" is acceptable but skips the hedging argument that produces the PDE; "It ensures non-negative stock prices" should be "strictly positive". Demonstration of why it matters: Monte Carlo with drift mu = 0 gives 7.59 and mu = 10% gives 13.96, against the correct 10.45. | Students will rightly ask why the share's expected return does not matter. If that is not answered the Monte Carlo pricer is a recipe. | A dedicated section (ideally straight after the binomial tree): the hedging argument in words, then an experiment: price by Monte Carlo with mu = 0.15 and with mu = r, and compare with Black-Scholes. | Ran (numbers); text read |
 | G3 | nb0 cells 0 to 4 | **Basic vocabulary is missing**: premium; long and short positions and the writer's payoff; in, at and out of the money ("in the money" is used in cell 4 without definition); intrinsic and time value; European against American (see E13); contract size; cash against physical settlement. | nb1 and the archive use "ITM", "in-the-money", "strike", "expiry", "maturity" and "expiration" interchangeably and unexplained. | A short "Vocabulary" section with one ASX-flavoured example (an illustrative BHP call, 100 shares per contract, labelled illustrative). | Read |
 | G4 | nb0 cell 3 | **Payoff only**: no premium, no **profit** diagram (payoff less premium), no break-even, no short positions, no combinations (covered call, protective put, straddle, bull spread). The axis labels are correct for payoff. | "Payoff against profit" is the commonest confusion in a first options class, and combining payoff arrays is a natural NumPy exercise. | Add profit lines and the four basic positions; set strategies as exercises. | Read |
 | G5 | nb0 cell 4 | **No put formula in the markdown and no put-call parity.** Only the call formula is given; the put appears only inside code (cell 5). Parity is never mentioned, although FM_intro notebook 6 Exercise 5 already used it. The fresh run gives 10.45 − 5.57 = 4.88 = 100 − 100e^(−0.05), a check the notebook never makes; in the code parity holds exactly (residual below 1e-14). | Parity is the simplest no-arbitrage argument in the subject and a free test of the code. | State the put formula, derive parity from the payoff diagrams already drawn (call − put = forward), and assert it in code. | Ran (numbers) |
 | G6 | nb1 cells 20 to 21, "Difference:               $0.0666" | **No standard error, no confidence interval, no convergence.** A single difference (Black-Scholes 10.4506, Monte Carlo 10.3840) is printed with no way to judge whether 0.07 is good. It is: the discounted payoff has standard deviation about 14.7, so the standard error at M = 10,000 is about 0.147 (repeated runs: standard deviation 0.149 over 200 runs and 0.145 over 400 runs, mean of 400 runs 10.460). The pricing code itself is correct: drift r, exact one-step terminal draw, discount at e^(−rT). | The whole point of teaching Monte Carlo is that the answer is an estimate with a known error that shrinks like 1/√M. | Return `(price, standard_error)` with `standard_error = np.exp(-r*T) * payoffs.std(ddof=1) / np.sqrt(M)`; print a 95% interval; pass a seed (E2); plot error against M on log axes with the 1/√M line; mention antithetic variates as the simplest variance reduction. | Ran (both reviews, and again for the merge) |
-| G7 | nb1 cell 20, "GBM can also be used in Monte Carlo simulations to price options that don't have analytical solutions:" | The claim is never demonstrated. The only option priced by simulation is the European call, which has the analytical solution. Barrier and Asian options were deleted in commit `2082298`; there is no Asian option anywhere on `main`, including the archive. | Students cannot see why Monte Carlo is worth learning. | Add one path-dependent example (arithmetic Asian or up-and-out barrier call from the `jason` branch) so that all 252 steps are needed. | Read |
-| G8 | Whole repository | **No Greeks.** Delta appears as a word in one code comment. Delta hedging was deleted (commit `f06e1a3`); `black_scholes_greeks` and `implied_volatility` were removed from `black_scholes.py` (commit `dc31fbd`). | FM_intro's capstone already returned delta; a week on options that says less about delta than week 1 goes backwards. | At least delta and vega: formula, bump-and-reprice check, a plot of delta against spot. Gamma, theta and implied volatility by decision (D3). | Read |
+| G7 | nb1 cell 20, "GBM can also be used in Monte Carlo simulations to price options that don't have analytical solutions:" | The claim is never demonstrated. The only option priced by simulation is the European call, which has the analytical solution. There is no Asian option anywhere, including the archive. | Students cannot see why Monte Carlo is worth learning. | Add one path-dependent example (arithmetic Asian or up-and-out barrier call) so that all 252 steps are needed. | Read |
+| G8 | Whole repository | **No Greeks.** Delta appears as a word in one code comment. There is no delta hedging, and `black_scholes.py` has no Greeks and no implied volatility. | FM_intro's capstone already returned delta; a week on options that says less about delta than week 1 goes backwards. | At least delta and vega: formula, bump-and-reprice check, a plot of delta against spot. Gamma, theta and implied volatility by decision (D3). | Read |
 | G9 | nb1 cell 1, "$$dS_t = \mu S_t dt + \sigma S_t dW_t$$ ... $dW_t$ is a Wiener process increment (standard Brownian motion)" then "The solution to this SDE is:" | **Stochastic calculus is used with no preparation.** No statement of what a Wiener process is (W_0 = 0, independent normal increments with variance dt); no discrete-time intuition; no Itô's lemma, or even a sentence on where the −σ²/2 term comes from, although it then appears in every function; no statement that the shock over a step dt scales with √dt because variance, not standard deviation, is additive in time (the code does this correctly without comment). | A finance student from FM_intro has never seen an SDE. The −σ²/2 term is the question every student asks. | Start from discrete log returns: r_i ~ N((mu − σ²/2)dt, σ²dt), so prices multiply. Explain −σ²/2 with a two-outcome example (+10% then −10% loses 1%) and say Itô's lemma is the formal version, out of scope. Say why √dt. | Read |
 | G10 | Whole repository | **No connection to data.** sigma = 0.2 and r = 0.05 appear from nowhere. FM_intro taught yfinance, log returns and `np.sqrt(252)` annualisation. | Students cannot price anything real, and the course brief prefers ASX-flavoured examples. | Estimate historical volatility for an ASX share (committed CSV fallback, yfinance optional), take a stated risk-free rate, price an option; note dividends as the assumption that fails for BHP or CBA. | Read |
 | G11 | nb0 cell 4, "The formula assumes no dividends, constant volatility, and a frictionless market." and nb1 cell 22 | **Assumptions are listed in half a line and never tested, and the list differs from week 1's.** Week 1 lists European exercise, no dividends, constant annualised sigma and r, continuous compounding. nb0 omits constant r and continuous compounding, and adds the GBM assumption, which week 1 omits. Dividends are stated as excluded, which is fine, but the adjustment (replace S by S·e^(−qT)) is not mentioned. The limitations paragraph (nb1 cell 22) names stochastic volatility and jumps without saying what GBM gets wrong (fat tails, volatility clustering, the smile). | Students should leave knowing when not to trust the model, and the two weeks should give the same list. | An assumptions box matching FM_intro's wording (align both weeks), a line on the dividend adjustment, and one chart of real daily returns against the normal. | Read |
 | G12 | nb1 cells 10, 13, 15, 17 | **Python used but not taught in FM_intro** (checked by search of all ten reviewed notebooks): `enumerate`, `plt.subplots` with an axes grid and `axs[i, j]`, `np.maximum`, `np.cumsum`, `axis=1`, `np.abs(...).argmin()`, broadcasting a row into a 2-D array (`S[0] = S0`), `plt.cm.viridis`, `fig.text`, `tight_layout(rect=...)`. | Each is small; together they make cells 15 and 17 unreadable to the stated audience. | A short "NumPy and Matplotlib you need this week" section, or introduce each at first use; cut the decorative ones. | Ran (search) |
-| G13 | Whole repository | **No assessment or lab on `main`.** `coding_project_2_task_sheet.ipynb` (commit `5f69820`) and `finma_python_lab10a.ipynb` (commit `8fb004d`, "to be moved to fm_labs") were removed. No `fm_labs` repository is among those attached to this review. | The notebooks no longer lead anywhere. If the lab exists elsewhere, the notebooks should point to it; if not, the exercises are lost. | See D1. | Read |
+| G13 | Whole repository | **No lab or assessment.** | The notebooks do not lead anywhere. | See D1. | Read |
 | G14 | nb1 cell 21, `gbm_multiple_paths(S0, mu=r, sigma=sigma, T=T, N=1, M=M)` | `N=1` is passed without comment. Why one step is enough for a European option (the closed-form solution is exact over any horizon) and when it is not (path-dependent payoffs) is not said. | It is the key practical insight linking cell 1's "solution" to pricing, and it is hidden in an argument. | One sentence and a two-line experiment: N = 1 and N = 252 give the same price within standard error. | Read |
 
 ## 3. Sequencing and structure (live notebooks)
@@ -122,13 +243,13 @@ Within the two live notebooks the main problems are:
 | S2 | nb0 cell 4, "It assumes that the price of the underlying asset follows a Geometric Brownian Motion" ... "*We will cover more about GBM in the next notebook.*" | Black-Scholes is presented before the model it rests on, and "cover **more** about GBM" implies some was covered; none was. | The formula arrives as a thing to copy. | Either move Black-Scholes after GBM, or keep it here explicitly as "the formula you met in FM_intro notebook 6; this week we find out where it comes from". | Read |
 | S3 | nb0 cell 5, nb1 cell 19, `black_scholes.py`, FM_intro `finance_tools.py` | **Four Black-Scholes implementations across the course so far, three in this repository, with three different interfaces**: `black_scholes(S, K, T, r, sigma, option_type='call')` returning a float (nb0 and the `.py`, identical results); `black_scholes_call(S0, K, T, r, sigma)` returning a float (nb1); FM_intro `black_scholes_call(S, K, T, r, sigma)` returning `(price, delta)`. `black_scholes.py` is imported by nothing. All agree numerically. | The same name returning a float here and a tuple in week 1 will break code that students carry forward: a student who imports `finance_tools.black_scholes_call` here gets a tuple where the code expects a number. FM_intro spent a section teaching "put it in a module and import it"; this repository then pastes the function into two notebooks and leaves the module unused. | One module, imported by every notebook. Decide the interface once (D4). nb0 opens by recalling the FM_intro function. | Ran (identity of the copies); rest read |
 | S4 | nb1 cells 5 to 10 | Three simulators are defined back to back (`gbm_direct`, `gbm_iterative`, `gbm_multiple_paths`) before any is called. Only the first is ever called for one path; `gbm_iterative` is never called at all. | 90 lines of definitions with no output is where students stop reading. A function that is never run cannot be learned from, and this hid E1. | Define one, run it, plot it; then the second, and show both give the same path from the same draws; then vectorise. Drop the loop in `gbm_multiple_paths` in favour of `np.cumsum(..., axis=0)` once the loop version has been seen. | Ran (usage by search) |
-| S5 | nb1 cell 18, heading "## Applications of GBM / ### Option Pricing" and the sentence "Let's implement a simple European call option pricing function:" followed by a "#### GBM in the Black-Scholes Model" heading | The structure is muddled: a lead-in sentence promising code is followed by two more headings and four paragraphs; the code is in the next cell. The last commit is titled "remove option pricing from GBM" but option pricing (cells 18 to 21) is still there, so the intended structure is unclear. | Signals that the notebook is mid-edit. | Decide (D1) whether pricing lives in this notebook or its own; its own is recommended. | Read |
+| S5 | nb1 cell 18, heading "## Applications of GBM / ### Option Pricing" and the sentence "Let's implement a simple European call option pricing function:" followed by a "#### GBM in the Black-Scholes Model" heading | The structure is muddled: a lead-in sentence promising code is followed by two more headings and four paragraphs; the code is in the next cell. Whether option pricing (cells 18 to 21) belongs in this notebook is unclear. | Signals that the notebook is mid-edit. | Decide (D1) whether pricing lives in this notebook or its own; its own is recommended. | Read |
 
 ## 4. Pedagogy (live notebooks)
 
 | ID | Where | Issue | Why it matters | Suggested fix | Checked |
 |---|---|---|---|---|---|
-| P1 | Both live notebooks | **No exercises at all.** No "Your turn", no "Predict the output", no collapsed solutions. The eight exercises that existed (`finma_python_lab10a.ipynb` on `jason`: build the pricer step by step, strikes table, convergence study, put-call parity, volatility and maturity sweeps, in-the-money probability, bull call spread) were removed. | The FM_intro standard is five graded exercises per notebook with executed solutions. | Restore those eight as the "Your turn" sections with executed, collapsed solutions (D1). Add prediction prompts: "Before running: will the Monte Carlo price be above or below Black-Scholes? Will it be the same if you run it twice?" | Read |
+| P1 | Both live notebooks | **No exercises at all.** No "Your turn", no "Predict the output", no collapsed solutions. Nothing asks the student to build a pricer, compare strikes, study convergence, test parity or vary the inputs. | The FM_intro standard is five graded exercises per notebook with executed solutions. | Add those as "Your turn" sections with executed, collapsed solutions (D1). Add prediction prompts: "Before running: will the Monte Carlo price be above or below Black-Scholes? Will it be the same if you run it twice?" | Read |
 | P2 | Both live notebooks | No objectives at the top; nb0 has no ending at all (it stops after a print); nb1 has a "Conclusion" but no "Next". No time estimates, no stated prerequisites. | FM_intro standard. | Add Objectives, Prerequisites (FM_intro 6 and 8), Recap and Next to each. | Read |
 | P3 | nb0 cells 0, 1 and 3 | No motivating example. The first concrete number is `K = 100` in code. "They are widely used for hedging, speculation, and income generation" and "Options provide flexible strategies for managing risk and taking positions on future price movements in financial markets." are filler. Nothing is ASX-flavoured. | A finance student learns options from a story: a fund holding CBA buys a put as insurance. | Open with one worked, illustrative ASX example and carry it through payoff, profit and price. Cut the two filler sentences. | Read |
 | P4 | nb0 cell 4, first display equation `C = S_0 N(\frac{\ln(S_0/K) + ...}{\sigma \sqrt{T}}) - K e^{-rT} N(... - \sigma \sqrt{T})` then "The formula can be written in a slightly more readable and understandable form as:" | The formula is shown first in its least readable form. Sigma is used in it but is missing from the first symbol list under it; it is defined only after d1 and d2 ("where: - $ \sigma $ = volatility"). | Presenting the hard form first serves no one. | Give d1, d2 and the compact formula once, with all six symbols defined together, matching FM_intro's symbol list. | Read (both reviews) |
@@ -137,7 +258,7 @@ Within the two live notebooks the main problems are:
 | P7 | nb1 cell 13, `plt.plot(t, mean_path, 'k--', linewidth=2, label='Mean Path')` / `label='Expected Path (Theory)'` with `M=20`, unseeded | The sample mean of 20 paths is drawn against the theoretical mean with no comment. In the stored and rerun charts they visibly disagree, and differ on every run. With `mu=0` the "expected path" is a flat line, so nothing about drift is shown. | An unexplained mismatch reads as a bug; explained, it is the best motivation for standard error in the notebook. | Seed it, use a non-zero mu, and add: "With 20 paths the average is noisy. Try M = 2,000." | Ran |
 | P8 | nb1 cell 15 | The 3 × 3 grid reuses `random_seed=42` for every panel, so all nine panels show the same random shocks rescaled. That is a good design (it isolates the parameter effect) but it is not explained, and a student will think nine independent simulations happen to look alike. | A good idea wasted, and a source of confusion. | One sentence: "Every panel uses the same random draws, so differences are due only to mu and sigma." | Ran |
 | P9 | nb1 cell 17 and its output | The four histograms have independent x-axes (60 to 200, 50 to 200, 50 to 250, 50 to 250), so the widening of the distribution over time, the point of the figure, cannot be seen by eye. Only the mean is marked; the median and mode, whose separation from the mean is what "lognormal" means, are not (see E14: mean 110.52 against median 108.33 for mu = 10%, sigma = 20%, t = 1). The text before it (cell 16) says only "Let's visualize this distribution at different time points:". | The figure does not show what it was built to show. | `sharex=True`; mark mean S0·e^(mu·t) and median S0·e^((mu − σ²/2)t); two sentences of interpretation. | Ran |
-| P10 | nb1 cell 12, `def plot_gbm_path(S0=49, mu=0, sigma=0.2, T=1, N=252, random_seed=None)` and `plt.ylim(25, 75)` | The first simulation a student runs has unexplained defaults (S0 = 49 here, 100 everywhere else; mu = 0), hard-coded axis limits that will clip the path for any other S0, and no seed, so the chart differs from whatever the lecturer shows. These were changed in the last commit, apparently for a specific lecture. | Looks arbitrary; breaks when the student experiments. | S0 = 100, a seed, no hard-coded `ylim`. If 49 is tied to a lecture example, say so. | Ran |
+| P10 | nb1 cell 12, `def plot_gbm_path(S0=49, mu=0, sigma=0.2, T=1, N=252, random_seed=None)` and `plt.ylim(25, 75)` | The first simulation a student runs has unexplained defaults (S0 = 49 here, 100 everywhere else; mu = 0), hard-coded axis limits that will clip the path for any other S0, and no seed, so the chart differs from whatever the lecturer shows. | Looks arbitrary; breaks when the student experiments. | S0 = 100, a seed, no hard-coded `ylim`. If 49 is tied to a lecture example, say so. | Ran |
 | P11 | nb0 cell 5 | 45 lines of comment inside a 6-line function, repeating the markdown above it (and partly wrong, E4 and E5). FM_intro's version of the same function has a docstring and no inline comment and is clearer. | Models over-commenting; hides the code. | Keep the docstring; move interpretation to markdown where maths can be typeset. | Read |
 
 ## 5. Polish (live notebooks and repository files)
@@ -155,8 +276,8 @@ Within the two live notebooks the main problems are:
 | X9 | nb0 cell 3 | Call and put plotted with 12 duplicated lines each, as two separate figures. | One `fig, axes = plt.subplots(1, 2)` or a small helper; side by side makes the mirror image visible. | Read |
 | X10 | nb1 cells 12 to 13, `f'Geometric Brownian Motion (S₀={S0}, μ={mu}, σ={sigma})'` | Unicode subscript and Greek characters typed into source. They rendered with no font warning, but they are hard for students to type or search for. | Mathtext: `rf"$S_0$={S0}, $\mu$={mu}"`. | Ran |
 | X11 | `.gitignore` (1 byte, empty) | Nothing ignored: no `.venv/`, `__pycache__/`, `.ipynb_checkpoints/`, `.env`, `output/`. Importing `black_scholes.py` will create `__pycache__/` that students then commit. | Copy FM_intro's `.gitignore`. | Ran |
-| X12 | `.vscode/settings.json`, `"python-envs.defaultEnvManager": "ms-python.python:system"` | A personal editor setting (added on the `jason` branch) committed to the teaching repository. Harmless, but no `.devcontainer` exists, so the "one supported path" of Codespaces has no configuration. | Remove, or replace with a devcontainer that installs `requirements.txt`. | Read |
-| X13 | nb1 cells 6, 8, 10 | Parameter names `N` (steps) and `M` (paths) collide with N(·) for the normal CDF in nb0; the archive and the `jason` lab use `n_sims`. Docstrings use a "Parameters: / Returns:" style different from FM_intro's. | `n_steps`, `n_paths`; one docstring style. | Read |
+| X12 | `.vscode/settings.json`, `"python-envs.defaultEnvManager": "ms-python.python:system"` | A personal editor setting committed to the teaching repository. Harmless, but no `.devcontainer` exists, so the "one supported path" of Codespaces has no configuration. | Remove, or replace with a devcontainer that installs `requirements.txt`. | Read |
+| X13 | nb1 cells 6, 8, 10 | Parameter names `N` (steps) and `M` (paths) collide with N(·) for the normal CDF in nb0; the archive uses `n_sims`. Docstrings use a "Parameters: / Returns:" style different from FM_intro's. | `n_steps`, `n_paths`; one docstring style. | Read |
 
 ## 6. Archive findings (`archive/` only)
 
@@ -202,30 +323,10 @@ Coverage from the finance review, so that a later reader knows what need not be 
 | File | What it is | Runs? | Value | Recommendation |
 |---|---|---|---|---|
 | `archive/binomial_path_visualisation.ipynb` (3 cells, 41 KB) | Enumerates all 2^10 = 1,024 paths of a CRR tree (2 years, 5 steps a year, sigma 0.2) and overlays them with `linewidth=0.01` so that heavily travelled branches look darker. | Yes, 2.9 s, no errors. | **One good idea, not a lesson.** The "darker where more paths go" picture is a nice bridge from tree to distribution. But it prices nothing, and its code has the inaccuracies listed in E20. | Keep the picture as one cell inside a rebuilt binomial notebook, drawn from node probabilities, not path enumeration. Delete the file. It does **not** fill the binomial gap (G1, G17). |
-| `archive/old_exotic_options.ipynb` (54 cells, 1.0 MB) | Monte Carlo pricers for binary call and put, all eight barrier types, four lookbacks and a spread call. Seeded; type hints. | Yes, 17 s, all stored numbers reproduced. | **Broad but not teachable as it stands** (P13). The numerical core is sound for daily monitoring (see "Verified correct"), but the presentation has the problems in E15 to E19, G15, G16 and P12. Useful ideas to salvage: in-out parity and the digital-to-N(d2) link. | Do not restore. If exotics are in scope (D3), build one short notebook from the cleaner `3_barrier_options.ipynb` on `jason`, with one payoff-function design in place of fifteen copies, and use in-out parity and the digital-equals-N(d2) check as exercises. Then delete this file. |
+| `archive/old_exotic_options.ipynb` (54 cells, 1.0 MB) | Monte Carlo pricers for binary call and put, all eight barrier types, four lookbacks and a spread call. Seeded; type hints. | Yes, 17 s, all stored numbers reproduced. | **Broad but not teachable as it stands** (P13). The numerical core is sound for daily monitoring (see "Verified correct"), but the presentation has the problems in E15 to E19, G15, G16 and P12. Useful ideas to salvage: in-out parity and the digital-to-N(d2) link. | Do not restore. If exotics are in scope (D3), build one short notebook with one payoff-function design in place of fifteen copies, and use in-out parity and the digital-equals-N(d2) check as exercises. Then delete this file. |
 | `archive/Monte & Black Scholes.xlsx` (11.4 MB) | Two sheets. "Call Option": Black-Scholes inputs (S 50, K 55, sigma 0.25, r 0.05, T 1) and formula. "Monte Carlo": about 2,000 paths × 260 daily steps of `=C3*EXP((r-0.5*sigma^2)/260+sigma*SQRT(1/260)*NORM.INV(RAND(),0,1))`. | Not opened in Excel; formulas read with openpyxl. | A reasonable "you could do this in a spreadsheet, here is why we do not" prop, but it is 85% of the repository's size, recalculates half a million `RAND()` cells on every edit, and has the discounting and day-count inconsistency in E21. | Remove from the repository (D5). If the lecturer uses it live, host it on the LMS; if it must stay, cut it to 200 paths and fix the discounting. |
 
-Summary: the archive does not contain the missing week. The valuable removed material is on the `jason` and `2025` branches (next section).
-
-## Other branches
-
-Remote heads: `main` (`0ebea02`, 27 January 2026), `jason` (`a51419b`, 18 January 2026), `2025` (`0c39090`, 30 May 2025). The working branch `claude/sharp-planck-t3qsvl` points at the same commit as `main`.
-
-**`main` is the newest branch but holds the least content.** Neither other branch has anything newer than `main`; both hold substantially more teaching material, because `main` was cut down after `jason` was merged (pull requests #9 and #11, 24 to 26 January 2026).
-
-| Branch | Last commit | Relative to `main` | Content that `main` lacks |
-|---|---|---|---|
-| `2025` | 30 May 2025, howesrichard, "Merge pull request #8 from howesrichard/test_branch" | 8 files, +1,223 −141 | The version taught in 2025. `1_binomial_pricing_model.ipynb` (11 cells, 121 KB: worked two-step tree, risk-neutral probability with zero rate, `binomial_european_call` by backward induction, `networkx`/`seaborn` tree drawing, a closing note on Cox-Ross-Rubinstein left as "You can adjust the … function above"); `2_geometric_brownian_motion.ipynb` (the same notebook as `main`'s `1_`, before the last commit's default changes); `3_barrier_options.ipynb` (up-and-out call by Monte Carlo with a path chart, 641 KB); `0_introduction_to_options.ipynb` with a "Delta Hedging" section; `black_scholes.py` with `black_scholes_call`, `black_scholes_put`, `black_scholes_greeks`, `implied_volatility` (224 lines); `asian_option_pricing.py` (Asian option with a control variate); `coding_project_2_task_sheet.ipynb` (group project: price a European call on BHP, an American put on CBA, an up-and-in barrier call on WES and a basket call, in an object-oriented design, due 29 May 2025). No `.vscode/`. |
-| `jason` | 18 January 2026, jasonyan-s, "rename file name" | 8 files, +1,777 −137 | Everything on `2025` plus `finma_python_lab10a.ipynb` ("Vanilla Monte Carlo to Reproduce Black-Scholes": a guided build of a Monte Carlo pricer in six steps and eight exercises, including a convergence study and put-call parity; it has `# TODO` scaffolds, no solutions and no stored outputs), `.vscode/settings.json`, and small edits to the barrier notebook and the task sheet (title now "FINMA - Monte Carlo Project {NEED TO EDIT}"). |
-
-What happened between `jason` and `main` (25 to 27 January 2026): "delete delta hedging", "delete binomial pricing model file", "remove asian pircing and barrier options", "remove coding task project sheet", "simplified black scholes python file to remove implied volatility and greeks", "added in python code block of black schoels with detailed comments explaining on each line" (the source of E4, E5 and P11), "removed the lab (to be moved to fm_labs", then the owner's "remove option pricing from GBM" (which changed plot defaults but did not remove the pricing cells).
-
-Notes on the branch content, read not run:
-
-- The binomial notebook is the natural core of the week but is unfinished: it sets r = 0 so `p = 1 / (u + 1)`, leaves the CRR version to the reader, prints from inside the pricing function, and has a confused comment (`sigma = np.log(1.1) # Volatility calibrated to 10% per year` followed by "we use log(1.1) to get the daily volatility"). It needs its own review if restored. This notebook is the reason `networkx` and `seaborn` are in `requirements.txt`.
-- The lab's exercises are exactly what P1, G5 and G6 ask for.
-- The task sheet has 2025 dates, a "{NEED TO EDIT}" title, and requires object-oriented programming and American and basket options, none of which is taught in this repository on any branch.
-- The lab defines `black_scholes_call(S0, K, T, r, sigma)` returning a float with the note "Don't worry about understanding this formula - just use it!", a fourth interface variant (S3).
+Summary: the archive does not contain the missing material.
 
 ## Suggested priority if you want a short list
 
@@ -241,14 +342,14 @@ Notes on the branch content, read not run:
 
 | ID | Decision | Options | Recommendation |
 |---|---|---|---|
-| D1 | **Scope of the week, and where the lab and project live.** `main` was cut to two notebooks in January 2026 and the lab was "to be moved to fm_labs". Is the cut intentional (theory here, practice in another repository), or is this repository meant to be self-contained like FM_intro? | (a) Self-contained: restore binomial, Monte Carlo pricing, exercises and one exotic into this repository, built from the `jason` branch. (b) Keep this repository slim and point to `fm_labs`: then that repository must be added to the review, and the two notebooks still need objectives, parity, standard error and the E fixes. (c) Leave as is, fix errors only. | (a). The FM_intro standard (exercises with solutions in each notebook) cannot be met otherwise, and the README's stated purpose is not met now. If `fm_labs` exists, please attach it so the two can be made consistent. |
-| D2 | **Binomial model in or out?** | (a) Restore and complete `1_binomial_pricing_model.ipynb` (add r, CRR, convergence to Black-Scholes, American put). (b) Leave out and rename the repository's purpose in the README. | (a). It is the only place a student can compute a risk-neutral price by hand, it is what the README promises, and it is the only route to early exercise (E13). |
-| D3 | **How far to go: Greeks, implied volatility, delta hedging, exotics.** All existed and were removed. | (a) Core only: delta and vega, one path-dependent option. (b) Full: all Greeks, implied volatility, a delta-hedging simulation, barrier and Asian options. (c) None. | (a) in the core notebooks, with (b) as a clearly optional extension notebook. The 2025 project needed barrier and American options, so the answer depends on this year's assessment. |
+| D1 | **Scope of the week.** Is this repository meant to hold theory only, or to be self-contained like FM_intro? | (a) Self-contained: binomial model, Monte Carlo pricing, exercises and one exotic in this repository. (b) Keep it slim, with practice in the labs: the two notebooks still need objectives, parity, standard error and the E fixes. (c) Leave as is, fix errors only. | (a). The FM_intro standard (exercises with solutions in each notebook) cannot be met otherwise, and the README's stated purpose is not met now. |
+| D2 | **Binomial model in or out?** | (a) A complete binomial notebook (a rate, CRR, convergence to Black-Scholes, American put). (b) Leave out and rename the repository's purpose in the README. | (a). It is the only place a student can compute a risk-neutral price by hand, it is what the README promises, and it is the only route to early exercise (E13). |
+| D3 | **How far to go: Greeks, implied volatility, delta hedging, exotics.** | (a) Core only: delta and vega, one path-dependent option. (b) Full: all Greeks, implied volatility, a delta-hedging simulation, barrier and Asian options. (c) None. | (a) in the core notebooks, with (b) as a clearly optional extension notebook. |
 | D4 | **One Black-Scholes interface for the whole course.** FM_intro: `black_scholes_call(S, K, T, r, sigma)` returning `(price, delta)`. Here: `black_scholes(S, K, T, r, sigma, option_type)` returning a float, and `black_scholes_call(S0, ...)` returning a float. | (a) Keep FM_intro's function unchanged and add `black_scholes_put` and a Greeks function beside it in one module here. (b) Adopt `black_scholes(..., option_type)` here and state openly that it supersedes week 1's. (c) Change FM_intro. | (a). Students' week 1 code keeps working, the name means one thing, and FM_intro's Exercise 5 already had them write `black_scholes_put`. Use NumPy functions so arrays work. Also settle `S` against `S0` (suggested: `S0` in formulas and prose, `S_T` at expiry, `S` as the code parameter to match FM_intro, stated once), and align the two weeks' assumption lists (G11). |
-| D5 | **The `archive/` folder and the 11.4 MB spreadsheet.** | (a) Delete the folder from `main` (history keeps it), salvaging the tree picture and the in-out parity idea. (b) Keep but add a README saying it is not course material, and fix E15 to E21. (c) Keep the spreadsheet only, trimmed, with the discounting fixed. | (a). Is the spreadsheet used in a lecture? If so, host it outside the repository. |
-| D6 | **Random numbers: house style.** This repository uses legacy `np.random.seed`; FM_intro taught `np.random.default_rng(seed=42)`; the `jason` lab uses `np.random.randn`. | (a) `default_rng` everywhere, passed explicitly. (b) Keep legacy. | (a). It removes E2 and matches week 1. It should apply across all later repositories. |
+| D5 | **The `archive/` folder and the 11.4 MB spreadsheet.** | (a) Delete the folder, salvaging the tree picture and the in-out parity idea. (b) Keep but add a README saying it is not course material, and fix E15 to E21. (c) Keep the spreadsheet only, trimmed, with the discounting fixed. | (a). Is the spreadsheet used in a lecture? If so, host it outside the repository. |
+| D6 | **Random numbers: house style.** This repository uses legacy `np.random.seed`; FM_intro taught `np.random.default_rng(seed=42)`. | (a) `default_rng` everywhere, passed explicitly. (b) Keep legacy. | (a). It removes E2 and matches week 1. It should apply across all later repositories. |
 | D7 | **Repository name and week position.** GitHub name `FM_options`, README title `FM_binomial_monte`; week order is unconfirmed. | Confirm the name, the week number, and what precedes it. | Keep `FM_options`. Prerequisites as written are FM_intro notebooks 6 and 8 only; if yield curves come first, continuous compounding and discount factors can be assumed and need not be taught here. |
-| D8 | **Stale branches.** `2025` is a snapshot of last year; `jason` is merged but holds the only copy of the lab. | (a) Tag `2025` and delete the branch; delete `jason` once its content is restored or confirmed to live in `fm_labs`. (b) Leave. | (a), but only after D1, because until then `jason` is the only home of the lab and the binomial notebook. |
+| D8 | Repository housekeeping. | | Does not apply to this version. |
 | D9 | **How much derivation to teach.** The finance review found that Itô's lemma, the Euler scheme and the hedging argument are all absent (G2, G9, E12). | (a) Intuition only: discrete log returns, the two-outcome explanation of −σ²/2, the hedging argument in words, Itô named as out of scope. (b) Add a short optional section with Itô's lemma and a true Euler scheme compared with the exact step. (c) Leave as is and only correct the wording of E12. | (a) in the core notebooks, with the Euler comparison from (b) as one optional cell, since it is three lines of code and shows why the exact step is used. |
 
 D9 is new in the merge: neither source review listed it as a decision, but the finance review's findings F14 and F22 and the content review's G9 propose different depths.
@@ -319,91 +420,3 @@ The finance review's "Verified correct" and "Not verified" lists are carried int
 - Content review: 12 E + 14 G + 6 S + 11 P + 13 X = 56 findings, all 56 mapped above; 8 decisions carried over unchanged.
 - Finance review: 23 findings (6 Wrong, 8 Misleading, 6 Imprecise, 2 Missing plus the F23 note), all 23 mapped above.
 - Merged report: 21 E + 17 G + 6 S + 13 P + 13 X = 70 findings. Every merged ID has at least one source: E12, E13, E14, E16, E17, G15 come from the finance review only; E19, E20, G16, P12 from the finance review and unnumbered archive items in the content review; E21 and P13 from unnumbered archive items in the content review only; G17 from F23; the remaining 57 IDs each correspond to one content review ID (C-E12 supplies two, E15 and E18), most with finance evidence folded in.
-
-## Status after the rewrite (23 December 2026)
-
-The week was rebuilt from the findings above and from the course decisions register. The two old notebooks, `archive/` and `.vscode/` were deleted (git history keeps them) and replaced by eight numbered notebooks (seven core, one optional), five modules with tests, and three committed data files in `data/`. Each notebook was executed in place from a fresh kernel, offline. An independent verification pass then recomputed the numbers with separate code and its findings were fixed. The findings above are kept as written, so that the record of what was wrong survives.
-
-Status: **Done** = resolved in the rewrite. **Removed** = the content the finding was about no longer exists, and nothing replaced it that could have the same fault. **Owner** = left for the course owner to decide. "nb" = a notebook of the rewritten week (nb 1 = `1_payoffs_and_parity.ipynb`, and so on to nb 8 = `8_extensions_optional.ipynb`), not the old notebooks abbreviated at the top of this file.
-
-| ID | Status | What was done |
-|---|---|---|
-| E1 | Done | `simulate_gbm_paths` puts `S0` in row 0 and cumulates `n_steps` draws; nb 4 section 3 asserts that the loop path equals the cumulative-sum path. The bug survives only as the labelled find-the-bug exercise (nb 4 exercise 5, optional). |
-| E2 | Done | `rng` required, no default (`TypeError` for an integer, tested); nb 5 section 4 prints 10.3452, 10.7439, 10.6588. |
-| E3 | Done | nb 3 section 4 gives the agreed wording for N(d2) and N(d1) and checks it; nb 5 section 2 checks N(d2) against a simulated frequency. The put paragraph says N(-d1) is not the risk-neutral probability of exercise and not a real-world probability, and reads it through delta. |
-| E4 | Done | nb 3 cell 24: `S0 N(d1)` is a present value; no "probability of delivering stock". |
-| E5 | Done | Comment block gone; nb 3 cells 24 to 25 give and check the d2 and d1 sentences. |
-| E6 | Done | nb 4 section 8 property 3, exact wording. |
-| E7 | Done | nb 4 section 8 properties 1 and 2 and the "care with the wording" list. |
-| E8 | Done | `"Call"` is accepted and `"c"` raises `ValueError` (nb 3 section 6, tests). |
-| E9 | Done | NumPy functions, arrays accepted, `ValueError` for `T = 0`, `sigma = 0`, `S = -1` (tests). |
-| E10 | Done | README rewritten in the common order with the standard AI paragraph. |
-| E11 | Done | `requirements.txt` installs cleanly into an empty environment; the tests and all notebooks run from it alone (notebook 7 then uses its flat-rate path). |
-| E12 | Done | nb 4 section 3 "exact step, not an approximation"; nb 5 section 9 (optional) compares with an Euler step. |
-| E13 | Done | nb 1 section 2 defines European and American and says which the formula prices; nb 2 section 8 prices the American put. |
-| E14 | Done | nb 4 section 4 wording and simulation. |
-| E15 | Removed | Archive deleted; nb 8 section 4 draws whole paths and says why there is no payoff diagram. |
-| E16 | Removed | Archive deleted; one barrier type, described once. |
-| E17 | Removed | Lookbacks not restored. |
-| E18 | Removed | Archive deleted; paths start at `S0`. |
-| E19 | Done | nb 8 cell 59 "estimated price" and "risk-neutral probability". |
-| E20 | Done | Picture redrawn from node probabilities (nb 2 cell 67); `dt` named correctly; `round` not `int` (cells 38 to 39). |
-| E21 | Owner | The spreadsheet was deleted with `archive/`. Whether it is still wanted for a lecture is for the owner. |
-| G1 | Done | nb 2. |
-| G2 | Done | nb 2 section 2, nb 5 section 2 (the drift experiment). |
-| G3 | Done | nb 1 section 2 table. |
-| G4 | Done | nb 1 sections 4 and 6, exercises 1, 3, 4. |
-| G5 | Done | nb 1 section 7; put formula nb 3 section 4; parity asserted in nb 1, 2, 3, 5, 7. |
-| G6 | Done | nb 5 sections 5 and 6. |
-| G7 | Done | nb 5 section 8. |
-| G8 | Done | Delta and vega nb 3; implied volatility nb 6; other Greeks and hedging nb 8. |
-| G9 | Done | nb 4 sections 2 to 4; SDE shown once with a plain reading. |
-| G10 | Done | nb 4 section 9 on `data/bhp_prices.csv`. |
-| G11 | Done | nb 3 section 2; limits in nb 4 section 9 and nb 6 section 8. |
-| G12 | Done | New Python is introduced at first use or carries a pointer to the week that taught it, including `np.empty`, `np.all`, `nunique`, `enumerate(..., start=1)` and `reshape`, which the first verification found unexplained. |
-| G13 | Owner | Exercises restored in every notebook. There is no lab or assessment on `main`; whether one should exist is the owner's question. |
-| G14 | Done | nb 5 "Why one step was enough". |
-| G15 | Done | Monitoring is stated for the Asian option (nb 5 section 8) and shown for the barrier (nb 8 section 4). |
-| G16 | Removed | Spread option not restored. |
-| G17 | Done | By nb 2 and nb 5 section 8. |
-| S1 | Done | Seven core notebooks and one optional. |
-| S2 | Done | nb 3 section 1. |
-| S3 | Done | One `black_scholes.py`; in-notebook versions are stepping stones that are then checked against the module. |
-| S4 | Done | nb 4 sections 3 and 5. |
-| S5 | Done | Pricing is its own notebook. |
-| S6 | Done | `archive/` and `.vscode/` removed. |
-| P1 | Done | Five exercises with collapsed solutions in nb 1 to 7 and three in nb 8; "Predict the output" prompts in every notebook. |
-| P2 | Done | Objectives, Before you start, Recap and Next in all eight notebooks. |
-| P3 | Done | nb 1 section 1. |
-| P4 | Done | nb 3 section 4. |
-| P5 | Done | nb 3 sections 6 and 7. |
-| P6 | Done | Plot code in cells; only `plot_binomial_tree` is a function. |
-| P7 | Done | nb 4 section 5. |
-| P8 | Done | nb 4 section 6 (optional), same draws explained. |
-| P9 | Done | nb 4 section 7, shared x axis, mean and median marked. |
-| P10 | Done | `S0 = 100`, seeded, no fixed limits. |
-| P11 | Done | Docstrings only. |
-| P12 | Removed | Archive deleted; nb 8 states the barrier must be on the far side. |
-| P13 | Removed | Replaced by nb 8 section 4. |
-| X1 | Done | All eight notebooks executed in order from a fresh kernel with Matplotlib's default settings; execution counts run 1 to n; plain `python3` kernelspec; no local paths in metadata. |
-| X2 | Done | `$...$` only. |
-| X3 | Done | Old unused imports gone. The `yfinance` import sits inside the guarded live-data cell on purpose. nb 7 imports `monte_carlo_asian_call` and `flat_zero_curve` for its exercise solutions only. |
-| X4 | Done | No mutable default argument in any module. |
-| X5 | Done | Text rewritten. |
-| X6 | Done | Double quotes in every module and notebook code cell. |
-| X7 | Done | "share" and "expiry" throughout; "maturity" only for bills and the curve. |
-| X8 | Done | Text rewritten. |
-| X9 | Done | nb 1 section 3 reminder and pointer to week 4 notebook 1 section 8, which teaches `fig, ax`. |
-| X10 | Done | No Unicode subscripts or superscripts in source. |
-| X11 | Done | `.gitignore` rewritten. |
-| X12 | Done | `.vscode/` gone; a devcontainer installs `requirements.txt`. Not run on a Codespace. |
-| X13 | Done | `n_steps`, `n_paths` throughout; one docstring style. |
-
-Count: 61 Done, 7 Removed, 2 Owner, 0 Partly, of 70.
-
-Still open for the owner, none of which is a defect in the files:
-
-- **The week 3 package tag.** Notebook 7 shows the install command for the week 3 curve package at tag `v1.0.0` of FM_yield_curve. That tag does not exist yet, and `requirements.txt` does not install the package, so until the owner creates the tag every student gets notebook 7's flat-rate path: the notebook runs, but its curve comparison shows zero differences and a re-run replaces the saved curve outputs with flat-rate ones.
-- **One quote that is too wide passes the cleaning.** The 20 February 2026 call at strike 5450 is quoted 897.5 bid, 977.5 ask. It passes the three filters of notebook 6 and pulls that expiry's parity fit (implied rate 4.81% with it, 4.53% without). The solution to exercise 4 of notebook 6 now finds and explains it, and `data/README.md` lists it. The effect on notebook 8's surface was measured by the second verifier at no more than 0.0004 in implied volatility. A fourth filter on the relative spread would remove it, but would change the 14,900 cleaned rows and the numbers that follow from them, so it was not added; whether to add one is for the owner.
-- **The option chain's source.** The source, the retrieval date and the quote time of `data/spx_option_chain_2025-01-29.csv` are not recorded (`data/README.md`). The redistribution terms of all three data files are for the owner to confirm.
-- **Not run**: a GitHub Codespace; the live-download cell of notebook 4 and `tools/build_data.py --download`; the install of the week 3 package from GitHub.

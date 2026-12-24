@@ -1,7 +1,7 @@
 """Tests for discounting.py. Run from the repository root with: python3 -m pytest
 
 The tests at the top need nothing but this repository (the flat-rate path).
-The tests in the second half need the week 3 curve package (fm-yield-curve);
+The tests in the second half need the Day 3 curve package (fm-yield-curve);
 they are skipped, not failed, when it is not installed.
 """
 
@@ -26,11 +26,11 @@ from discounting import (
 from monte_carlo import monte_carlo_estimate, simulate_terminal_prices
 
 needs_curve = pytest.mark.skipif(
-    not CURVE_AVAILABLE, reason="the week 3 curve package (fm-yield-curve) is not installed"
+    not CURVE_AVAILABLE, reason="the Day 3 curve package (fm-yield-curve) is not installed"
 )
 
 # ---------------------------------------------------------------------------
-# Flat-rate path: runs with or without the week 3 package
+# Flat-rate path: runs with or without the Day 3 package
 # ---------------------------------------------------------------------------
 
 
@@ -43,7 +43,7 @@ def test_constants():
     assert "FM_yield_curve@v1.0.0" in INSTALL_COMMAND
 
 
-def test_curve_file_is_the_week_3_curve():
+def test_curve_file_is_the_day_3_curve():
     nodes = pd.read_csv(CURVE_FILE)
     assert list(nodes.columns) == ["maturity_years", "zero_rate", "discount_factor"]
     assert len(nodes) == 11
@@ -81,7 +81,7 @@ def test_flat_path_errors():
 
 
 def test_fallback_prices_with_the_flat_rate():
-    # What notebook 7 shows when the week 3 package is absent: FLAT_RATE = 0.049 everywhere.
+    # What notebook 7 shows when the Day 3 package is absent: FLAT_RATE = 0.049 everywhere.
     flat_rate = 0.049
     expected = {0.25: (4.6019, 3.3844), 1: (10.3974, 5.6155), 5: (28.8930, 7.1634)}
     for T, (call_price, put_price) in expected.items():
@@ -103,7 +103,7 @@ def test_without_the_package_the_loaders_explain_what_to_do(monkeypatch):
 
 
 # ---------------------------------------------------------------------------
-# Curve path: needs the week 3 package
+# Curve path: needs the Day 3 package
 # ---------------------------------------------------------------------------
 
 

@@ -7,7 +7,10 @@ matplotlib>=3.8
 scipy>=1.11
 pytest>=8
 yfinance>=1.0
-# Week 6 extras: none.
-# Optional and not installed by this file: the zero curve classes you wrote in week 3
-# (FM_yield_curve). Notebook 7 section 2 gives the one-line install command. Without
+# Notebook 9 (machine learning) only. The exact version is fixed because the numbers
+# quoted in that notebook come from networks trained with it. It installs
+# threadpoolctl, which the notebook also imports.
+scikit-learn==1.10.0
+# Optional and not installed by this file: the zero curve classes of Day 3
+# (FM_yield_curve). Notebook 7, section 2, gives the one-line install command. Without
 # them notebook 7 still runs and uses a flat rate.
